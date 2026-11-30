@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+ingest/failed_urls.txt
+evals/last_run.json
+backups/
+ingest/import_state.json
+
+# Database backups
+*.dump
+*.backup
+backup-*/
+
+# Audit and temporary files
+audit_result.txt
+*.log
+*.zip

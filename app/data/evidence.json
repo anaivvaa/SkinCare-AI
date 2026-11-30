@@ -1,0 +1,332 @@
+{
+ "_": "Справочник Skin Future. Только то, что сказано в источниках: условия исследования, срок, через который оценивали результат, и уровень доказательств. Проценты эффективности не приводятся. Сроки — это длительность исследований, а не обещание результата. Проверено по аннотациям PubMed и страницам AAD (ноябрь 2026); перед публичным использованием согласовать со специалистом.",
+ "entries": [
+  {
+   "id": "niacinamide_aging",
+   "title": "Ниацинамид: тон, пятна, текстура",
+   "codes": [
+    "niacinamide"
+   ],
+   "concerns": [
+    "pigmentation",
+    "aging",
+    "redness"
+   ],
+   "effect": "В рандомизированном исследовании с контролем по половинам лица крем с ниацинамидом улучшал вид пятен пигментации, мелких морщин, текстуры, красноты и желтизны кожи по сравнению с тем же кремом без ниацинамида; переносился хорошо.",
+   "conditions": "50 женщин 40–60 лет с признаками фотостарения; увлажняющий крем с 5% ниацинамида дважды в день.",
+   "concentration": "5%",
+   "assess_weeks": [
+    4,
+    12
+   ],
+   "assess_text": "В исследовании Hakozaki уменьшение пигментации было заметно через 4 недели; у Bissett измерения делали каждые 4 недели, итог — через 12 недель.",
+   "level": "РКИ",
+   "sources": [
+    {
+     "title": "Bissett DL et al. Niacinamide: a B vitamin that improves aging facial skin appearance. Dermatol Surg. 2005;31(7 Pt 2):860–5",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16029679/"
+    },
+    {
+     "title": "Hakozaki T et al. The effect of niacinamide on reducing cutaneous pigmentation and suppression of melanosome transfer. Br J Dermatol. 2002;147(1):20–31",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/"
+    }
+   ]
+  },
+  {
+   "id": "niacinamide_sebum",
+   "title": "Ниацинамид: жирность кожи",
+   "codes": [
+    "niacinamide"
+   ],
+   "concerns": [
+    "pores",
+    "acne"
+   ],
+   "skin": [
+    "oily",
+    "combination"
+   ],
+   "effect": "Увлажняющее средство с 2% ниацинамида снижало выработку себума у японских участников и количество себума на поверхности кожи у европеоидных участников по сравнению с плацебо.",
+   "conditions": "Отдельные двойные слепые плацебо-контролируемые исследования в Японии и США; 2% ниацинамида в увлажняющем средстве.",
+   "concentration": "2%",
+   "assess_weeks": [
+    4,
+    6
+   ],
+   "assess_text": "Оценивали через 4–6 недель применения.",
+   "level": "РКИ",
+   "sources": [
+    {
+     "title": "Draelos ZD, Matsubara A, Smiles K. The effect of 2% niacinamide on facial sebum production. J Cosmet Laser Ther. 2006;8(2):96–101",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16766489/"
+    }
+   ]
+  },
+  {
+   "id": "retinol_aging",
+   "title": "Ретинол: мелкие морщины",
+   "codes": [
+    "retinoid"
+   ],
+   "concerns": [
+    "aging"
+   ],
+   "effect": "Лосьон с ретинолом уменьшал мелкие морщины по сравнению с основой без ретинола; у большинства участников было лёгкое раздражение. После отмены улучшение постепенно уходило.",
+   "conditions": "36 пожилых людей (средний возраст 87 лет), 0,4% ретинол на кожу внутренней стороны плеча до 3 раз в неделю. Это не кожа лица и не молодая кожа.",
+   "concentration": "0,4%",
+   "assess_weeks": [
+    8,
+    24
+   ],
+   "assess_text": "Различия были заметны с 8-й недели, итог — через 24 недели.",
+   "level": "РКИ",
+   "caution": "При беременности и планировании беременности ретиноиды обсуждают с врачом.",
+   "sources": [
+    {
+     "title": "Kafi R et al. Improvement of naturally aged skin with vitamin A (retinol). Arch Dermatol. 2007;143(5):606–12",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17515510/"
+    }
+   ]
+  },
+  {
+   "id": "acne_topicals",
+   "title": "Средства от акне: ретиноиды, бензоилпероксид, салициловая и азелаиновая кислоты",
+   "codes": [
+    "retinoid",
+    "bpo",
+    "bha",
+    "azelaic"
+   ],
+   "concerns": [
+    "acne"
+   ],
+   "effect": "Клинические рекомендации Американской академии дерматологии: сильная рекомендация — бензоилпероксид и местные ретиноиды; условная — салициловая и азелаиновая кислоты.",
+   "conditions": "Рекомендации для врачей по лечению акне; уровень рекомендации относится к веществу, а не к конкретному косметическому средству.",
+   "strength": {
+    "retinoid": "сильная рекомендация",
+    "bpo": "сильная рекомендация",
+    "bha": "условная рекомендация",
+    "azelaic": "условная рекомендация"
+   },
+   "assess_weeks": [
+    6,
+    8
+   ],
+   "assess_text": "AAD: чтобы высыпаний стало меньше, нужно не меньше 6–8 недель регулярного применения; до полного очищения — 2–3 месяца и дольше.",
+   "level": "Клинические рекомендации",
+   "caution": "Некоторые безрецептурные средства от акне не применяют при беременности: AAD советует обсудить уход с дерматологом.",
+   "sources": [
+    {
+     "title": "Reynolds RV et al. Guidelines of care for the management of acne vulgaris. J Am Acad Dermatol. 2024;90(5):1006.e1–1006.e30",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38300170/"
+    },
+    {
+     "title": "AAD: Acne — diagnosis and treatment",
+     "url": "https://www.aad.org/public/diseases/acne/derm-treat/treat"
+    },
+    {
+     "title": "AAD: 9 things to try when acne won’t clear",
+     "url": "https://www.aad.org/public/diseases/acne/diy/wont-clear"
+    }
+   ],
+   "rinse_off": true
+  },
+  {
+   "id": "azelaic",
+   "title": "Азелаиновая кислота: розацеа, акне, пигментация",
+   "codes": [
+    "azelaic"
+   ],
+   "concerns": [
+    "redness",
+    "acne",
+    "pigmentation"
+   ],
+   "effect": "Систематический обзор РКИ: при розацеа покраснение и воспалительные элементы уменьшались сильнее, чем с основой; при акне азелаиновая кислота эффективнее основы; есть данные и по пигментации.",
+   "conditions": "Лекарственные формы 15% гель и 20% крем, исследования не короче 6 недель.",
+   "concentration": "15–20%",
+   "assess_weeks": [
+    12,
+    12
+   ],
+   "assess_text": "В исследованиях розацеа итог оценивали через 12 недель.",
+   "level": "Систематический обзор",
+   "sources": [
+    {
+     "title": "A systematic review to evaluate the efficacy of azelaic acid in the management of acne, rosacea, melasma and skin aging. J Cosmet Dermatol. 2023;22(10):2650–62",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37550898/"
+    }
+   ]
+  },
+  {
+   "id": "aha_photoaging",
+   "title": "AHA-кислоты: признаки фотостарения",
+   "codes": [
+    "aha"
+   ],
+   "concerns": [
+    "aging",
+    "pigmentation"
+   ],
+   "effect": "Крем с 8% гликолевой или молочной кислоты был умеренно полезен против отдельных признаков фотостарения и хорошо переносился; в пилотном исследовании 25% AHA меняли толщину кожи.",
+   "conditions": "74 женщины 40–70 лет, крем с 8% кислоты дважды в день на лицо; пилотное исследование — 25% лосьон на предплечья.",
+   "concentration": "8%",
+   "assess_weeks": [
+    22,
+    26
+   ],
+   "assess_text": "Оценивали через 22 недели (крем 8%) и в среднем через 6 месяцев (пилот).",
+   "level": "РКИ и пилотное исследование",
+   "sources": [
+    {
+     "title": "Stiller MJ et al. Topical 8% glycolic acid and 8% L-lactic acid creams for the treatment of photodamaged skin. Arch Dermatol. 1996;132(6):631–6",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8651713/"
+    },
+    {
+     "title": "Ditre CM et al. Effects of alpha-hydroxy acids on photoaged skin. J Am Acad Dermatol. 1996;34(2 Pt 1):187–95",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8642081/"
+    }
+   ]
+  },
+  {
+   "id": "vitamin_c",
+   "title": "Витамин C",
+   "codes": [
+    "vitamin_c"
+   ],
+   "concerns": [
+    "aging",
+    "pigmentation"
+   ],
+   "effect": "Обзор: местный витамин C изучают как антиоксидант, для фотозащиты, против признаков старения и пигментации, но клинических исследований мало; результат сильно зависит от формы витамина и стабильности формулы.",
+   "conditions": "Обзор литературы; в одном из приведённых исследований — 10% витамин C в течение 12 недель.",
+   "assess_weeks": [
+    12,
+    12
+   ],
+   "assess_text": "В одном из исследований обзора итог оценивали через 12 недель.",
+   "level": "Обзор (доказательства ограничены)",
+   "sources": [
+    {
+     "title": "Al-Niaimi F, Chiang NYZ. Topical vitamin C and the skin: mechanisms of action and clinical applications. J Clin Aesthet Dermatol. 2017;10(7):14–17",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29104718/"
+    }
+   ]
+  },
+  {
+   "id": "sunscreen",
+   "title": "Ежедневный SPF: профилактика фотостарения",
+   "codes": [
+    "uv_filter",
+    "uv_mineral"
+   ],
+   "concerns": [
+    "aging",
+    "pigmentation"
+   ],
+   "effect": "У взрослых младше 55 лет, наносивших солнцезащитное средство каждый день, признаков старения кожи прибавилось меньше, чем у тех, кто пользовался им по желанию.",
+   "conditions": "903 взрослых в Австралии (высокий УФ-индекс), в основном светлая кожа; SPF широкого спектра каждый день.",
+   "assess_weeks": [
+    234,
+    234
+   ],
+   "assess_text": "Это профилактика: разницу оценивали через 4,5 года, а не через недели.",
+   "level": "РКИ",
+   "sources": [
+    {
+     "title": "Hughes MCB et al. Sunscreen and prevention of skin aging: a randomized trial. Ann Intern Med. 2013;158(11):781–90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23732711/"
+    }
+   ],
+   "categories": [
+    "sunscreen"
+   ]
+  },
+  {
+   "id": "hyaluronic",
+   "title": "Гиалуроновая кислота: увлажнённость и упругость",
+   "names": [
+    "hyaluron"
+   ],
+   "concerns": [
+    "dehydration",
+    "aging"
+   ],
+   "effect": "Кремы с гиалуроновой кислотой разной молекулярной массы улучшали увлажнённость и упругость кожи вокруг глаз по сравнению с кремом без неё.",
+   "conditions": "Кремы с 0,1% гиалуроновой кислоты, область вокруг глаз.",
+   "concentration": "0,1%",
+   "assess_weeks": [
+    4,
+    8
+   ],
+   "assess_text": "Измеряли через 30 и 60 дней.",
+   "level": "РКИ",
+   "sources": [
+    {
+     "title": "Pavicic T et al. Efficacy of cream-based novel formulations of hyaluronic acid of different molecular weights in anti-wrinkle treatment. J Drugs Dermatol. 2011;10(9):990–1000",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+    }
+   ]
+  },
+  {
+   "id": "panthenol",
+   "title": "Пантенол: увлажнение и барьер",
+   "names": [
+    "panthenol"
+   ],
+   "concerns": [
+    "dehydration",
+    "barrier",
+    "redness"
+   ],
+   "effect": "Обзор: местный декспантенол работает как увлажняющий компонент и поддерживает восстановление барьера. В исследовании эмолента с пантенолом улучшались увлажнённость и барьер.",
+   "conditions": "Обзор двойных слепых исследований; эмолент с пантенолом на коже здоровых добровольцев, в том числе после раздражения.",
+   "assess_weeks": [
+    3,
+    3
+   ],
+   "assess_text": "В исследовании эмолента измерения делали в течение 3 недель.",
+   "level": "Обзор и РКИ",
+   "sources": [
+    {
+     "title": "Proksch E et al. Topical use of dexpanthenol: a 70th anniversary article. J Dermatolog Treat. 2017;28(8):766–73",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28503966/"
+    },
+    {
+     "title": "Два рандомизированных исследования эмолента с пантенолом. J Dermatolog Treat. 2017;28(2):173–80 (PMID 27425824)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/"
+    }
+   ]
+  },
+  {
+   "id": "moisturizer",
+   "title": "Увлажняющий крем: сухость и барьер",
+   "codes": [
+    "ceramide",
+    "barrier",
+    "occlusive",
+    "hydrator",
+    "glycerin",
+    "urea"
+   ],
+   "concerns": [
+    "dehydration",
+    "barrier"
+   ],
+   "effect": "Обзор: увлажняющие средства — основа ежедневного ухода при сухости и нарушенном барьере; отдельные компоненты (например, церамиды) обладают и противовоспалительным действием.",
+   "conditions": "Обзор применения при разных видах дерматита.",
+   "assess_weeks": null,
+   "assess_text": "Общего срока оценки обзор не называет.",
+   "level": "Обзор",
+   "sources": [
+    {
+     "title": "Purnamawati S et al. The role of moisturizers in addressing various kinds of dermatitis: a review. Clin Med Res. 2017;15(3–4):75–87",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29229630/"
+    }
+   ],
+   "categories": [
+    "moisturizer"
+   ]
+  }
+ ]
+}

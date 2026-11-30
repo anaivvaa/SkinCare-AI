@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkinCare AI — консультант по уходу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/"><span class="bubble" aria-hidden="true"></span>SkinCare AI</a>
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#/" data-route="">AI Consultant</a>
+    <a href="#/lab" data-route="lab">Skin Lab</a>
+    <a href="#/ritual" data-route="ritual">Skin Ritual</a>
+    <a href="#/future" data-route="future">Skin Future</a>
+    <a href="#/journey" data-route="journey">Skin Journey</a>
+  </nav>
+  <button class="avatar" id="avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Профиль кожи">
+    <span class="bubble" aria-hidden="true"></span><span aria-hidden="true" id="avatarLetter">Я</span>
+  </button>
+</header>
+
+<div class="menu glass" id="menu" hidden>
+  <h3>Профиль кожи</h3>
+  <p class="muted small" id="menuSummary">Профиль не заполнен</p>
+  <button class="pill small" type="button" id="editProfile">Изменить профиль</button>
+  <button class="pill small danger" type="button" id="wipe">Удалить мои данные</button>
+</div>
+
+<main>
+  <!-- Консультант -->
+  <section class="view" id="view-chat" data-view="" hidden>
+    <div class="hero glass" id="hero">
+      <div class="sphere-wrap" aria-hidden="true">
+        <span class="bubble sphere"></span><span class="bubble sat s1"></span><span class="bubble sat s2"></span>
+      </div>
+      <div>
+        <p class="status-pill" id="dayStatus">Профиль кожи не заполнен</p>
+        <h1>Привет! Я разберу состав, подберу уход и подскажу, что нанести сегодня</h1>
+        <div class="quick">
+          <button class="pill" type="button" data-q="составь уход">Подобрать уход</button>
+          <button class="pill" type="button" data-go="#/lab">Разобрать состав</button>
+          <button class="pill" type="button" data-q="что нанести сегодня?">Что нанести сегодня?</button>
+          <button class="pill" type="button" data-q="почему шелушится кожа?">Почему шелушится кожа?</button>
+        </div>
+      </div>
+      <div class="field-bubbles" aria-hidden="true"></div>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="context" id="context"></div>
+    <form class="composer glass" id="composer">
+      <label class="sr" for="q">Вопрос консультанту</label>
+      <input id="q" autocomplete="off" maxlength="2000" placeholder="Спросите про уход, состав или вставьте название средства">
+      <button class="send bubble" id="send" type="submit" aria-label="Отправить">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Подбор -->
+  <section class="view" id="view-pick" data-view="pick" data-tab="ritual" hidden>
+    <div class="page-head"><div><h1>Подбор ухода</h1>
+      <p class="lead">Расскажите, что беспокоит, — соберу уход по шагам, на каждом шаге до трёх вариантов.</p></div></div>
+    <div class="glass panel pick-form">
+      <div><p class="label">Что беспокоит</p><div class="chips" id="concerns"></div></div>
+      <div><p class="label">Сколько шагов</p>
+        <div class="seg full" id="stepCount"><button type="button" data-n="3">3 шага</button><button type="button" data-n="5">5 шагов</button></div>
+        <p class="muted small" id="pickProfile"></p></div>
+      <div class="field-bubbles" aria-hidden="true"></div>
+    </div>
+    <div class="pick-grid">
+      <div id="pickSteps" aria-live="polite"></div>
+      <aside class="glass programs"><h2>Программы</h2>
+        <p class="muted small">Пошаговые курсы: частота растёт по неделям, дни в дневнике расставляются сами.</p>
+        <div id="programs"></div></aside>
+    </div>
+    <div class="savebar" id="saveBar" hidden><p id="saveText"></p><button class="pill glow" type="button" id="saveBag">Сохранить в косметичку</button></div>
+  </section>
+
+  <!-- Skin Lab -->
+  <section class="view" id="view-lab" data-view="lab" hidden>
+    <div class="page-head"><div><h1>Skin Lab</h1>
+      <p class="lead">Разбор состава по фактам из базы, аналоги трёх видов и проверка всей рутины.</p></div></div>
+    <div class="glass panel">
+      <div class="seg modes" id="modes"><button type="button" data-mode="inci">Вставить состав</button><button type="button" data-mode="name">Найти по названию</button><button type="button" data-mode="routine">Вся рутина</button></div>
+      <div id="modeInci">
+        <div class="scan" id="scan"><label class="sr" for="inci">Состав</label>
+          <textarea class="input" id="inci" maxlength="8000" placeholder="Aqua, Niacinamide, Glycerin, …"></textarea></div>
+        <div class="two">
+          <label class="field"><span>Тип средства</span><select class="input" id="inciCategory"><option value="">Определить по составу</option></select></label>
+          <label class="field"><span>Назначение</span><select class="input" id="inciPurpose"><option value="">Не указано</option></select></label>
+        </div>
+        <div class="row-actions"><button class="pill primary" type="button" id="analyze">Разобрать состав</button>
+          <span class="muted small">Ингредиенты через запятую, как на упаковке.</span></div>
+      </div>
+      <div id="modeName" hidden>
+        <label class="sr" for="findName">Название средства</label>
+        <input class="input" id="findName" autocomplete="off" placeholder="Например: Purito Bamboo Panthenol Cream">
+        <ul class="search-results" id="nameResults"></ul>
+      </div>
+    </div>
+    <div id="analysisResult" aria-live="polite"></div>
+  </section>
+
+  <!-- Skin Ritual: календарь -->
+  <section class="view" id="view-diary" data-view="ritual" hidden>
+    <div class="page-head"><div><h1>Skin Ritual</h1>
+      <p class="lead">Календарь ухода: средства в порядке нанесения. Нажмите на баночку, когда нанесли.</p></div>
+      <button class="pill" type="button" id="rebuild">↻ Перестроить рутину</button></div>
+    <div id="proposal"></div>
+    <div class="week" id="week"></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <!-- Skin Ritual: коллекция -->
+  <section class="view" id="view-bag" data-view="ritual" hidden>
+    <div class="page-head"><div><h2 class="h1">Коллекция средств</h2><p class="lead" id="bagLead"></p></div>
+      <div class="adder"><label class="sr" for="bagFind">Добавить средство по названию</label>
+        <input class="input" id="bagFind" autocomplete="off" placeholder="Добавить по названию">
+        <ul class="search-results" id="bagResults" hidden></ul></div>
+      <a class="pill primary" href="#/pick">+ Подобрать средство</a></div>
+    <div class="bag-grid"><div id="shelves"></div><aside id="editor"></aside></div>
+  </section>
+
+  <!-- Skin Future -->
+  <section class="view" id="view-future" data-view="future" hidden>
+    <div class="page-head"><div><h1>Skin Future</h1>
+      <p class="lead">Что известно о действии средства, через сколько это оценивают в исследованиях и как изменится календарь. Без обещаний и процентов.</p></div></div>
+    <div class="glass panel">
+      <div class="seg modes" id="futureKinds"><button type="button" data-kind="add">Добавить средство</button><button type="button" data-kind="remove">Убрать</button><button type="button" data-kind="frequency">Изменить частоту</button></div>
+      <div id="futureForm"></div>
+    </div>
+    <div id="futureResult" aria-live="polite"></div>
+    <section class="glass panel"><h2>Справочник</h2>
+      <p class="muted small">Записи с источниками. Сроки — длительность исследований, а не гарантия.</p>
+      <div id="evidence"></div></section>
+  </section>
+
+  <!-- Skin Journey -->
+  <section class="view" id="view-journey" data-view="journey" hidden>
+    <div class="page-head"><div><h1>Skin Journey</h1>
+      <p class="lead">Динамика по отметкам за 4 недели. Дни без отметки не считаются спокойными. Это не медицинская консультация.</p></div></div>
+    <div id="progress"></div>
+  </section>
+</main>
+
+<nav class="bottom" aria-label="Разделы">
+  <a href="#/" data-route=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="9" r="2"/></svg>Consultant</a>
+  <a href="#/lab" data-route="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Lab</a>
+  <a href="#/ritual" data-route="ritual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Ritual</a>
+  <a href="#/future" data-route="future"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Future</a>
+  <a href="#/journey" data-route="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>Journey</a>
+</nav>
+
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dlg" id="dialogBody"></div></dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

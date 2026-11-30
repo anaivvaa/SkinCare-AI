@@ -1,0 +1,705 @@
+{
+"_": "Ручная разметка пар из tests/data/real_catalog.json (ref = id в реальной базе): analog=true — средство того же типа, которое можно предложить как аналог по составу (тот же главный актив или та же основа для базового ухода). Пары 188→129 и 188→5 (PDRN/EGF-сыворотка → барьерные сыворотки без пептидов) отнесены к аналогам по действию, а не по составу.",
+"pairs": [
+{
+"source": 92,
+"candidate": 95,
+"analog": true
+},
+{
+"source": 92,
+"candidate": 93,
+"analog": true
+},
+{
+"source": 92,
+"candidate": 94,
+"analog": true
+},
+{
+"source": 92,
+"candidate": 96,
+"analog": true
+},
+{
+"source": 217,
+"candidate": 184,
+"analog": true
+},
+{
+"source": 217,
+"candidate": 216,
+"analog": true
+},
+{
+"source": 217,
+"candidate": 146,
+"analog": true
+},
+{
+"source": 217,
+"candidate": 214,
+"analog": true
+},
+{
+"source": 193,
+"candidate": 192,
+"analog": true
+},
+{
+"source": 193,
+"candidate": 131,
+"analog": false
+},
+{
+"source": 193,
+"candidate": 132,
+"analog": false
+},
+{
+"source": 193,
+"candidate": 130,
+"analog": false
+},
+{
+"source": 57,
+"candidate": 58,
+"analog": true
+},
+{
+"source": 57,
+"candidate": 56,
+"analog": true
+},
+{
+"source": 57,
+"candidate": 65,
+"analog": false
+},
+{
+"source": 57,
+"candidate": 64,
+"analog": false
+},
+{
+"source": 137,
+"candidate": 90,
+"analog": true
+},
+{
+"source": 137,
+"candidate": 140,
+"analog": true
+},
+{
+"source": 137,
+"candidate": 86,
+"analog": true
+},
+{
+"source": 137,
+"candidate": 87,
+"analog": true
+},
+{
+"source": 172,
+"candidate": 6,
+"analog": true
+},
+{
+"source": 172,
+"candidate": 17,
+"analog": true
+},
+{
+"source": 172,
+"candidate": 155,
+"analog": true
+},
+{
+"source": 172,
+"candidate": 194,
+"analog": false
+},
+{
+"source": 23,
+"candidate": 117,
+"analog": false
+},
+{
+"source": 23,
+"candidate": 145,
+"analog": false
+},
+{
+"source": 23,
+"candidate": 182,
+"analog": false
+},
+{
+"source": 23,
+"candidate": 108,
+"analog": false
+},
+{
+"source": 171,
+"candidate": 135,
+"analog": true
+},
+{
+"source": 171,
+"candidate": 167,
+"analog": false
+},
+{
+"source": 171,
+"candidate": 10,
+"analog": false
+},
+{
+"source": 171,
+"candidate": 127,
+"analog": false
+},
+{
+"source": 98,
+"candidate": 99,
+"analog": true
+},
+{
+"source": 98,
+"candidate": 87,
+"analog": true
+},
+{
+"source": 98,
+"candidate": 209,
+"analog": true
+},
+{
+"source": 98,
+"candidate": 84,
+"analog": true
+},
+{
+"source": 195,
+"candidate": 146,
+"analog": true
+},
+{
+"source": 195,
+"candidate": 147,
+"analog": true
+},
+{
+"source": 195,
+"candidate": 144,
+"analog": true
+},
+{
+"source": 195,
+"candidate": 184,
+"analog": true
+},
+{
+"source": 91,
+"candidate": 97,
+"analog": true
+},
+{
+"source": 91,
+"candidate": 84,
+"analog": true
+},
+{
+"source": 91,
+"candidate": 87,
+"analog": true
+},
+{
+"source": 91,
+"candidate": 99,
+"analog": true
+},
+{
+"source": 80,
+"candidate": 89,
+"analog": true
+},
+{
+"source": 80,
+"candidate": 88,
+"analog": true
+},
+{
+"source": 80,
+"candidate": 85,
+"analog": true
+},
+{
+"source": 80,
+"candidate": 137,
+"analog": true
+},
+{
+"source": 210,
+"candidate": 215,
+"analog": true
+},
+{
+"source": 210,
+"candidate": 218,
+"analog": false
+},
+{
+"source": 210,
+"candidate": 121,
+"analog": false
+},
+{
+"source": 210,
+"candidate": 65,
+"analog": false
+},
+{
+"source": 213,
+"candidate": 212,
+"analog": true
+},
+{
+"source": 213,
+"candidate": 216,
+"analog": true
+},
+{
+"source": 213,
+"candidate": 214,
+"analog": true
+},
+{
+"source": 213,
+"candidate": 217,
+"analog": true
+},
+{
+"source": 146,
+"candidate": 195,
+"analog": true
+},
+{
+"source": 146,
+"candidate": 144,
+"analog": true
+},
+{
+"source": 146,
+"candidate": 147,
+"analog": true
+},
+{
+"source": 146,
+"candidate": 217,
+"analog": true
+},
+{
+"source": 64,
+"candidate": 65,
+"analog": false
+},
+{
+"source": 64,
+"candidate": 61,
+"analog": true
+},
+{
+"source": 64,
+"candidate": 57,
+"analog": false
+},
+{
+"source": 64,
+"candidate": 56,
+"analog": false
+},
+{
+"source": 205,
+"candidate": 211,
+"analog": true
+},
+{
+"source": 205,
+"candidate": 212,
+"analog": true
+},
+{
+"source": 205,
+"candidate": 216,
+"analog": true
+},
+{
+"source": 205,
+"candidate": 213,
+"analog": true
+},
+{
+"source": 188,
+"candidate": 187,
+"analog": true
+},
+{
+"source": 188,
+"candidate": 129,
+"analog": false
+},
+{
+"source": 188,
+"candidate": 111,
+"analog": false
+},
+{
+"source": 188,
+"candidate": 5,
+"analog": false
+},
+{
+"source": 144,
+"candidate": 147,
+"analog": true
+},
+{
+"source": 144,
+"candidate": 145,
+"analog": true
+},
+{
+"source": 144,
+"candidate": 146,
+"analog": true
+},
+{
+"source": 144,
+"candidate": 195,
+"analog": true
+},
+{
+"source": 211,
+"candidate": 213,
+"analog": true
+},
+{
+"source": 211,
+"candidate": 212,
+"analog": true
+},
+{
+"source": 211,
+"candidate": 205,
+"analog": true
+},
+{
+"source": 211,
+"candidate": 216,
+"analog": true
+},
+{
+"source": 66,
+"candidate": 179,
+"analog": true
+},
+{
+"source": 66,
+"candidate": 147,
+"analog": false
+},
+{
+"source": 66,
+"candidate": 144,
+"analog": false
+},
+{
+"source": 66,
+"candidate": 195,
+"analog": false
+},
+{
+"source": 13,
+"candidate": 12,
+"analog": true
+},
+{
+"source": 13,
+"candidate": 47,
+"analog": true
+},
+{
+"source": 13,
+"candidate": 48,
+"analog": true
+},
+{
+"source": 13,
+"candidate": 101,
+"analog": false
+},
+{
+"source": 117,
+"candidate": 108,
+"analog": false
+},
+{
+"source": 117,
+"candidate": 175,
+"analog": true
+},
+{
+"source": 117,
+"candidate": 189,
+"analog": true
+},
+{
+"source": 117,
+"candidate": 23,
+"analog": false
+},
+{
+"source": 185,
+"candidate": 100,
+"analog": true
+},
+{
+"source": 185,
+"candidate": 176,
+"analog": true
+},
+{
+"source": 185,
+"candidate": 118,
+"analog": false
+},
+{
+"source": 185,
+"candidate": 119,
+"analog": false
+},
+{
+"source": 184,
+"candidate": 182,
+"analog": true
+},
+{
+"source": 184,
+"candidate": 217,
+"analog": true
+},
+{
+"source": 184,
+"candidate": 146,
+"analog": true
+},
+{
+"source": 184,
+"candidate": 195,
+"analog": true
+},
+{
+"source": 153,
+"candidate": 47,
+"analog": false
+},
+{
+"source": 46,
+"candidate": 188,
+"analog": false
+},
+{
+"source": 161,
+"candidate": 157,
+"analog": true
+},
+{
+"source": 187,
+"candidate": 46,
+"analog": false
+},
+{
+"source": 16,
+"candidate": 125,
+"analog": false
+},
+{
+"source": 189,
+"candidate": 213,
+"analog": false
+},
+{
+"source": 8,
+"candidate": 155,
+"analog": false
+},
+{
+"source": 194,
+"candidate": 48,
+"analog": false
+},
+{
+"source": 135,
+"candidate": 55,
+"analog": false
+},
+{
+"source": 131,
+"candidate": 3,
+"analog": true
+},
+{
+"source": 6,
+"candidate": 11,
+"analog": false
+},
+{
+"source": 11,
+"candidate": 5,
+"analog": false
+},
+{
+"source": 3,
+"candidate": 50,
+"analog": true
+},
+{
+"source": 216,
+"candidate": 9,
+"analog": false
+},
+{
+"source": 102,
+"candidate": 14,
+"analog": false
+},
+{
+"source": 81,
+"candidate": 101,
+"analog": false
+},
+{
+"source": 10,
+"candidate": 127,
+"analog": false
+},
+{
+"source": 188,
+"candidate": 130,
+"analog": false
+},
+{
+"source": 148,
+"candidate": 47,
+"analog": false
+},
+{
+"source": 125,
+"candidate": 134,
+"analog": false
+},
+{
+"source": 184,
+"candidate": 23,
+"analog": false
+},
+{
+"source": 50,
+"candidate": 3,
+"analog": true
+},
+{
+"source": 188,
+"candidate": 153,
+"analog": false
+},
+{
+"source": 66,
+"candidate": 213,
+"analog": false
+},
+{
+"source": 5,
+"candidate": 49,
+"analog": false
+},
+{
+"source": 163,
+"candidate": 151,
+"analog": false
+},
+{
+"source": 29,
+"candidate": 50,
+"analog": false
+},
+{
+"source": 4,
+"candidate": 184,
+"analog": false
+},
+{
+"source": 12,
+"candidate": 14,
+"analog": false
+},
+{
+"source": 49,
+"candidate": 152,
+"analog": false
+},
+{
+"source": 112,
+"candidate": 160,
+"analog": false
+},
+{
+"source": 153,
+"candidate": 129,
+"analog": false
+},
+{
+"source": 193,
+"candidate": 151,
+"analog": false
+},
+{
+"source": 129,
+"candidate": 156,
+"analog": false
+},
+{
+"source": 17,
+"candidate": 7,
+"analog": false
+},
+{
+"source": 58,
+"candidate": 121,
+"analog": false
+},
+{
+"source": 155,
+"candidate": 130,
+"analog": false
+},
+{
+"source": 65,
+"candidate": 135,
+"analog": false
+},
+{
+"source": 129,
+"candidate": 148,
+"analog": false
+},
+{
+"source": 164,
+"candidate": 205,
+"analog": false
+}
+]
+}

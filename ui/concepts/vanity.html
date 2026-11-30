@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт: туалетный столик</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --marble:#dde4e0; --walnut:#4a2f22; --brass:#a5844a; --china:#fbfaf7; --plum:#5b2447; --ink:#231a18; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 Manrope, system-ui, sans-serif; color:var(--ink); background:var(--marble); }
+  svg.veins { position:fixed; inset:0; width:100%; height:100%; z-index:-1; opacity:.5 }
+  h1, h2, h3 { font-family:Prata, Georgia, serif; font-weight:400; line-height:1.25; margin:0 }
+  h1 { font-size:32px; color:var(--plum) } h2 { font-size:20px }
+  button { font:inherit; color:inherit; cursor:pointer }
+  :focus-visible { outline:3px solid var(--brass); outline-offset:2px }
+  .page { max-width:1180px; margin:0 auto; padding:18px }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap } header a { color:var(--plum) }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:22px; margin-top:14px; align-items:start }
+
+  .shelf { display:flex; gap:4px; overflow-x:auto; padding:10px 8px 0; border-bottom:7px solid var(--brass); border-radius:4px }
+  .bottle { flex:1 0 104px; background:none; border:0; display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px 8px; font-size:12.5px; text-align:center; line-height:1.3 }
+  .bottle svg { width:66px; height:112px; filter:drop-shadow(7px 5px 5px #2c1a1433); transition:transform .3s cubic-bezier(.2,.8,.2,1) }
+  .bottle:hover svg, .bottle.on svg { transform:translateY(-9px) }
+  .bottle.on { font-weight:700 }
+  .hint { font-size:13px; color:#55605c; margin:6px 0 14px }
+
+  .trays { display:grid; grid-template-columns:minmax(0,1fr); gap:18px }
+  .tray { background:var(--walnut) repeating-linear-gradient(92deg, transparent 0 13px, #ffffff0a 13px 15px, transparent 15px 31px); color:var(--china);
+          border-radius:90px 22px 90px 22px; padding:14px 26px 18px; border:5px solid var(--brass); box-shadow:0 14px 24px #2c1a1438; transition:box-shadow .25s, transform .25s }
+  .tray.over { transform:scale(1.012); box-shadow:0 0 0 6px #fff9, 0 18px 30px #2c1a1450 }
+  .items { display:flex; gap:6px; align-items:flex-end; min-height:158px; overflow-x:auto }
+  .placed { position:relative; flex:0 0 112px; animation:set .4s cubic-bezier(.2,.8,.2,1) both }
+  @keyframes set { from { opacity:0; transform:translateY(-22px) } }
+  .placed .bottle { width:100% } .placed .x { position:absolute; right:6px; top:2px; width:24px; height:24px; border-radius:50%; border:0; background:var(--china); color:var(--ink); line-height:1 }
+  .empty { margin:auto; opacity:.8; font-size:14px }
+  .ribbon { margin-top:10px; background:var(--china); color:var(--ink); border-radius:14px; padding:9px 14px; border-left:9px solid #4f7d5c; font-size:14px; animation:set .35s both }
+  .ribbon.irritation { border-color:#c08a1e } .ribbon.evidence { border-color:#a83232 }
+  .ribbon ul { margin:4px 0 0; padding-left:18px }
+
+  .tag { background:var(--china); border-radius:140px 140px 18px 18px; padding:34px 22px 20px; position:relative; box-shadow:0 10px 24px #2c1a1429; text-align:left }
+  .tag::before { content:""; position:absolute; top:12px; left:50%; width:13px; height:13px; margin-left:-7px; border-radius:50%; background:var(--marble); box-shadow:0 0 0 3px var(--brass) }
+  .tag header { display:block; text-align:center; margin:6px 0 10px }
+  .add { display:flex; gap:8px; justify-content:center; margin-bottom:8px }
+  .add button, .notes button { border:1.5px solid var(--plum); background:none; border-radius:30px; padding:5px 14px; color:var(--plum) }
+  .add button:hover, .notes button:hover { background:var(--plum); color:white }
+  .beads { margin:10px 0 }
+  .beads h3 { font-size:14px; margin:8px 0 3px }
+  .beads span { display:inline-flex; align-items:center; gap:5px; margin:0 10px 3px 0; font-size:13px }
+  .beads span::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--c); box-shadow:inset -2px -2px 3px #0004 }
+  .fold { display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s } .fold.open { grid-template-rows:1fr } .fold > div { overflow:hidden }
+  .link { background:none; border:0; border-bottom:2px solid var(--brass); padding:0 }
+  .notes { margin-top:18px; background:#fffdf3 repeating-linear-gradient(transparent 0 27px, #a5844a33 27px 28px); border-radius:6px; padding:12px 16px 20px; line-height:28px }
+  .notes div:first-of-type { display:flex; flex-wrap:wrap; gap:8px; line-height:1.4; margin:6px 0 }
+  .notes p { margin:0; animation:set .35s both }
+  @media (max-width:900px) { .layout { grid-template-columns:minmax(0,1fr) } .tray { border-radius:36px 14px; padding:12px } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+</style>
+</head>
+<body>
+<svg class="veins" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8fa39b">
+  <path d="M-20 130C180 170 260 40 420 120S640 300 820 230 1100 60 1230 140" stroke-width="2"/><path d="M80 820C170 640 330 660 410 540S520 330 700 380 980 600 1230 470" stroke-width="3" opacity=".6"/>
+  <path d="M420 120C470 220 400 300 480 390M820 230C860 340 800 420 905 515" stroke-width="1"/></svg>
+<div class="page">
+  <header><h1>Туалетный столик</h1><a href="index.html">Все концепты</a></header>
+  <div class="layout">
+    <main>
+      <div class="shelf" id="shelf" aria-label="Полка со средствами"></div>
+      <p class="hint">Перетащите флакон на поднос или нажмите на него и выберите «утром» или «вечером».</p>
+      <div class="trays" id="trays"></div>
+    </main>
+    <aside><div class="tag" id="tag" aria-live="polite"></div>
+      <section class="notes"><h2>Записки</h2><div id="asks"></div><div id="log" aria-live="polite"></div></section></aside>
+  </div>
+</div>
+<script src="demo.js"></script>
+<script>
+"use strict";
+const {h, products, groups} = DEMO, $ = id => document.getElementById(id);
+const ORDER = {cleanser:0, toner:1, serum:2, moisturizer:3, sunscreen:4};
+const TONE = {167:"#a8cfc0", 150:"#b9c6e8", 20:"#c98b4a", 11:"#8a4a2f", 182:"#c7d9a4", 96:"#f1d27a"};
+const DOT = {actives:"#3b5fc0", uv:"#c98a14", hydrating:"#2b93ad", repair:"#8a8f2a", soothing:"#4f8a5f", irritants:"#b2452a", formula:"#80689f", base:"#9aa39f"};
+const start = () => ({am: DEMO.routine.am.map(x => x[0]), pm: DEMO.routine.pm.map(x => x[0])});
+let trays = start(), current = 182, open = false;
+
+function shape(p) {   // силуэт по типу средства: туба, флакон с пипеткой, банка
+  const c = TONE[p.id], cap = h("rect", {x:22, y:4, width:22, height:18, rx:4, fill:"#a5844a"});
+  const label = h("rect", {x:18, y:62, width:30, height:26, rx:2, fill:"#fbfaf7"});
+  const body = p.category === "cleanser" ? [h("path", {d:"M14 8H52L46 92H20Z", fill:c}), h("rect", {x:20, y:92, width:26, height:16, rx:3, fill:"#fbfaf7"}), h("rect", {x:20, y:36, width:26, height:26, fill:"#fbfaf7"})]
+    : p.category === "sunscreen" ? [h("path", {d:"M17 10H49L55 90Q33 100 11 90Z", fill:c}), h("rect", {x:21, y:93, width:24, height:15, rx:3, fill:"#4a2f22"}), label]
+    : p.category === "moisturizer" ? [h("rect", {x:5, y:54, width:56, height:54, rx:14, fill:c}), h("rect", {x:7, y:38, width:52, height:20, rx:6, fill:"#a5844a"}), h("rect", {x:14, y:70, width:38, height:24, rx:2, fill:"#fbfaf7"})]
+    : [h("path", {d:"M24 0H42V22H24Z", fill:"#231a18"}), h("rect", {x:20, y:20, width:26, height:14, rx:3, fill:"#a5844a"}), h("rect", {x:10, y:34, width:46, height:74, rx:13, fill:c}), label];
+  return h("svg", {viewBox:"0 0 66 112", "aria-hidden":"true"}, p.category === "toner" ? cap : null, body, h("rect", {x:15, y:44, width:5, height:50, rx:2.5, fill:"#ffffff88"}));
+}
+function bottle(p) {
+  return h("button", {class:"bottle" + (p.id === current ? " on" : ""), draggable:"true", ondragstart: e => e.dataTransfer.setData("text", p.id),
+    onclick: () => { current = p.id; open = false; draw(false); }}, shape(p), p.short);
+}
+function put(slot, id) {
+  if (!trays[slot].includes(id)) trays[slot] = [...trays[slot], id].sort((a, b) => ORDER[DEMO.byId(a).category] - ORDER[DEMO.byId(b).category]);
+  draw();
+}
+function check(slot) {
+  const ids = trays[slot], notes = [];
+  let level = "ok";
+  ids.forEach((a, i) => ids.slice(i + 1).forEach(b => {
+    const f = DEMO.pair(a, b);
+    if (f && (f.level === "irritation" || f.level === "evidence")) { level = level === "evidence" ? level : f.level; notes.push(`${DEMO.byId(a).short} и ${DEMO.byId(b).short}: ${f.verdict}`); }
+  }));
+  if (slot === "am" && ids.includes(11)) { level = level === "ok" ? "irritation" : level; notes.push("Ретиналь лучше перенести на вечер."); }
+  if (slot === "am" && ids.length && !ids.includes(96)) notes.push("Добавьте солнцезащиту последним слоем.");
+  const title = !ids.length ? "Поднос пуст." : level === "ok" ? "Конфликтов между средствами не видно." : "Есть сочетания, которые стоит развести.";
+  return h("div", {class:"ribbon " + level, role:"status"}, h("strong", {}, title), notes.length ? h("ul", {}, [...new Set(notes)].map(n => h("li", {}, n))) : null);
+}
+function tray(slot, title) {
+  const box = h("section", {class:"tray", ondragover: e => { e.preventDefault(); box.classList.add("over"); }, ondragleave: () => box.classList.remove("over"),
+      ondrop: e => { e.preventDefault(); const id = +e.dataTransfer.getData("text"); if (DEMO.byId(id)) put(slot, id); box.classList.remove("over"); }},
+    h("h2", {}, title), h("div", {class:"items"}, trays[slot].length ? trays[slot].map(id => h("div", {class:"placed"}, bottle(DEMO.byId(id)),
+      h("button", {class:"x", "aria-label":"Убрать " + DEMO.byId(id).short, onclick: () => { trays[slot] = trays[slot].filter(x => x !== id); draw(); }}, "×"))) : h("div", {class:"empty"}, "Поставьте сюда флакон")), check(slot));
+  return box;
+}
+function tag() {
+  const p = DEMO.byId(current), by = {};
+  p.ingredients.forEach(x => { if (x.group !== "base") (by[x.group] ||= []).push(x); });
+  const fold = h("div", {class:"fold" + (open ? " open" : "")}, h("div", {}, h("p", {}, p.ingredients.map(x => x.name).join(", "))));
+  const more = h("button", {class:"link", "aria-expanded":open, onclick: () => { open = !open; fold.classList.toggle("open", open); more.setAttribute("aria-expanded", open); more.textContent = text(); }});
+  const text = () => open ? "Свернуть состав" : `Весь состав: ${p.ingredients.length}`;
+  more.textContent = text();
+  $("tag").replaceChildren(h("header", {}, h("div", {}, p.brand), h("h2", {}, p.name)),
+    h("div", {class:"add"}, h("button", {onclick: () => put("am", p.id)}, "Утром"), h("button", {onclick: () => put("pm", p.id)}, "Вечером")),
+    h("div", {class:"beads"}, Object.entries(by).map(([g, list]) => [h("h3", {}, groups[g]), list.map(x => h("span", {style:"--c:" + DOT[g], title:x.about}, x.name))])),
+    more, fold, h("p", {}, p.usage));
+}
+function draw(trayToo = true) {
+  $("shelf").replaceChildren(...products.map(bottle));
+  if (trayToo) $("trays").replaceChildren(tray("am", "Утренний поднос"), tray("pm", "Вечерний поднос"));
+  else document.querySelectorAll(".placed .bottle").forEach(b => b.classList.toggle("on", b.textContent === DEMO.byId(current).short));
+  tag();
+}
+const say = (q, a) => $("log").prepend(h("p", {}, h("strong", {}, q + " "), a));
+$("asks").append(...[
+  ["Покажи состав", () => { open = true; tag(); say("Покажи состав.", `Открыл на бирке: ${DEMO.byId(current).short}.`); }],
+  ["Можно с ретинолом?", () => say("Можно с ретинолом?", `${DEMO.byId(current).short}: ${DEMO.pair(current, "retinol").verdict}`)],
+  ["Верни мой уход", () => { trays = start(); draw(); say("Верни мой уход.", "Расставил флаконы по подносам."); }],
+].map(([t, run]) => h("button", {onclick:run}, t)));
+draw();
+</script>
+</body>
+</html>

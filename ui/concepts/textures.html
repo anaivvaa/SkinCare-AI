@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт: фактуры</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --foam:#f6fbfa; --aqua:#bfe6df; --peach:#f6c7b2; --lilac:#d0c3f2; --deep:#0e3a3d; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.55 Manrope, system-ui, sans-serif; color:var(--deep); min-height:100vh; padding-bottom:150px;
+         background:radial-gradient(60% 45% at 8% 6%, var(--aqua), transparent 70%), radial-gradient(55% 40% at 96% 28%, var(--lilac), transparent 70%), radial-gradient(70% 45% at 25% 92%, var(--peach), transparent 70%), var(--foam) }
+  h1, h2, h3 { font-family:Unbounded, system-ui, sans-serif; font-weight:500; line-height:1.2; margin:0 }
+  h1 { font-size:clamp(26px, 4vw, 40px) } h2 { font-size:21px; margin:44px 0 12px }
+  button { font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0 }
+  :focus-visible { outline:3px solid var(--deep); outline-offset:3px; border-radius:14px }
+  .page { max-width:1100px; margin:0 auto; padding:18px }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap } header a { color:var(--deep) }
+  .smears { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px; margin-top:14px }
+  .smear { text-align:center; line-height:1.3 } .smear svg { width:100%; height:130px; overflow:visible; transition:transform .45s cubic-bezier(.3,1.6,.4,1) }
+  .smear:hover svg, .smear[aria-pressed=true] svg { transform:scale(1.14) rotate(-4deg) } .smear[aria-pressed=true] { font-weight:700 }
+  .smear small { display:block; font-weight:400; opacity:.75 }
+  .hero { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:end; margin-top:40px } .hero h2 { margin:0 }
+  .pill { background:var(--deep); color:var(--foam); border-radius:40px; padding:9px 18px } .pill.light { background:#ffffffb8; color:var(--deep) }
+  .pill[aria-pressed=true] { background:var(--deep); color:var(--foam) }
+
+  .pools { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start }
+  .pool { background:#ffffff9c; backdrop-filter:blur(8px); border-radius:46px 62px 52px 66px / 54px 48px 66px 50px; padding:18px 24px; max-width:330px; transition:border-radius .6s }
+  .pool.open { border-radius:26px }
+  .pool > button { text-align:left; display:block } .pool strong { display:block }
+  .drops { display:flex; flex-wrap:wrap; gap:3px; margin-top:6px; max-width:220px }
+  .drops i { width:13px; height:13px; border-radius:50% 50% 50% 50% / 60% 60% 42% 42%; background:radial-gradient(circle at 35% 30%, #fff 0 12%, var(--c) 45%) }
+  .fold { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .45s, visibility .45s } .open .fold { grid-template-rows:1fr; visibility:visible }
+  .fold > div { overflow:hidden } .fold ul { padding-left:18px; margin:8px 0 0 }
+  .all { margin-top:14px; width:100%; max-width:none }
+
+  .mix { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:center }
+  .mix svg { width:100% } .partners { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px } .partners .pill { padding:5px 13px; font-size:14px }
+  .left, .right { transition:transform 1.1s cubic-bezier(.45,0,.2,1) }
+  .answer { background:#ffffffb8; border-radius:30px; padding:18px 24px; animation:swell .45s both } .answer ul { padding-left:18px; margin:6px 0 }
+  @keyframes swell { from { opacity:0; transform:scale(.96) translateY(8px) } }
+
+  .wave { position:relative; display:flex; gap:10px; overflow-x:auto; padding:22px 4px; align-items:center }
+  .wave::before { content:""; position:absolute; left:0; right:0; top:50%; height:14px; border-radius:9px; background:linear-gradient(90deg, var(--aqua), var(--lilac), var(--peach)) }
+  .wave b { position:relative; font:500 17px Unbounded, sans-serif; background:var(--foam); border-radius:30px; padding:6px 14px }
+  .wave button { position:relative; flex:1 0 128px; min-height:104px; border-radius:52% 48% 55% 45% / 58% 56% 44% 42%; background:#fffffff0; box-shadow:inset -8px -10px 22px var(--tone), 0 8px 18px #0e3a3d1f; padding:10px; line-height:1.25 }
+  .wave button:nth-child(odd) { transform:translateY(-8px) } .wave button small { display:block; opacity:.75 }
+
+  .dock { position:fixed; left:12px; right:12px; bottom:12px; max-width:820px; margin:0 auto; background:#ffffffd9; backdrop-filter:blur(14px); border-radius:30px; padding:12px 16px; box-shadow:0 12px 34px #0e3a3d2b }
+  .dock div { display:flex; gap:8px; flex-wrap:wrap } .dock p { margin:0 0 8px; max-height:76px; overflow:auto; animation:swell .4s both } .dock p:empty { display:none }
+  @media (max-width:720px) { .mix { grid-template-columns:1fr } .hero { grid-template-columns:1fr } .dock div { flex-wrap:nowrap; overflow-x:auto } .dock button { flex:none } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>Выберите фактуру</h1><a href="index.html">Все концепты</a></header>
+  <p>Мазки нарисованы по типу средства и не изображают конкретную формулу.</p>
+  <div class="smears" id="smears"></div>
+  <div class="hero"><div><h2 id="name"></h2><div id="sub"></div></div><button class="pill light" id="toggle" aria-expanded="false"></button></div>
+  <div class="pool all" id="all"><div class="fold"><div id="inci"></div></div></div>
+  <h2>Что растворено в формуле</h2><div class="pools" id="pools"></div>
+  <h2 id="mixing">Смешиваем</h2><div class="partners" id="partners"></div>
+  <div class="mix"><div id="stage"></div><div id="verdict" aria-live="polite"></div></div>
+  <h2 id="day">Поток дня</h2><div id="waves"></div>
+</div>
+<div class="dock"><p id="reply" aria-live="polite"></p><div id="asks"></div></div>
+<script src="demo.js"></script>
+<script>
+"use strict";
+const {h, products, groups, routine} = DEMO, $ = id => document.getElementById(id);
+const TONE = {167:"#8fd3c4", 150:"#b4c3f4", 20:"#f0b269", 11:"#f29a7e", 182:"#bfdc8f", 96:"#f5d56a"};
+const DOT = {actives:"#4a6bd0", uv:"#d99a14", hydrating:"#1f9dbb", repair:"#8d9a22", soothing:"#3f9a66", irritants:"#c8512f", formula:"#8a6cb8", base:"#8aa6a6"};
+let current = DEMO.byId(182), partner = "retinol", shown = false;
+
+function smear(p) {          // фактура по типу: крем, сыворотка, гель, флюид
+  const c = TONE[p.id], shine = d => h("path", {d, fill:"none", stroke:"#ffffffcc", "stroke-width":6, "stroke-linecap":"round"});
+  const parts = p.category === "moisturizer" ? [h("path", {d:"M22 88C4 52 44 18 86 26S160 22 150 64 118 76 128 96 56 128 22 88Z", fill:c}), shine("M38 74C42 48 74 38 98 46S132 52 126 42"), shine("M56 90C70 100 96 98 108 88")]
+    : p.category === "serum" ? [h("path", {d:"M78 8C100 44 122 62 112 88S60 118 48 86 62 42 78 8Z", fill:c}), h("circle", {cx:134, cy:96, r:15, fill:c}), h("circle", {cx:28, cy:48, r:9, fill:c}), shine("M62 82C62 70 66 60 72 52")]
+    : p.category === "cleanser" ? [h("circle", {cx:68, cy:66, r:44, fill:c}), h("circle", {cx:122, cy:46, r:26, fill:c, opacity:.75}), h("circle", {cx:116, cy:98, r:18, fill:c, opacity:.6}), shine("M44 56C48 40 60 34 72 34"), shine("M110 36C114 30 122 28 128 30")]
+    : [h("path", {d:"M10 92C34 40 66 88 92 54S140 20 152 38C160 58 126 70 108 90S42 126 10 92Z", fill:c}), shine("M36 86C58 70 70 90 96 70")];
+  return h("svg", {viewBox:"0 0 164 124", "aria-hidden":"true", style:"filter:drop-shadow(0 10px 8px rgba(14,58,61,.18))"}, parts);
+}
+function head() {
+  $("smears").replaceChildren(...products.map(p => h("button", {class:"smear", "aria-pressed": p === current, onclick: () => pick(p.id)}, smear(p), p.short, h("small", {}, p.label))));
+  $("name").textContent = current.brand + " " + current.name; $("sub").textContent = current.usage;
+  $("inci").replaceChildren(h("p", {}, current.ingredients.map(x => x.name).join(", ")));
+  compose();
+}
+function compose() {
+  $("all").classList.toggle("open", shown); $("all").style.display = shown ? "" : "none";
+  $("toggle").textContent = shown ? "Свернуть состав" : `Весь состав: ${current.ingredients.length}`; $("toggle").setAttribute("aria-expanded", shown);
+}
+function pools() {
+  const by = {}; current.ingredients.forEach(x => (by[x.group] ||= []).push(x));
+  $("pools").replaceChildren(...Object.entries(by).map(([g, list]) => {
+    const box = h("div", {class:"pool", style:"--c:" + DOT[g]});
+    const head = h("button", {"aria-expanded":false, onclick: () => head.setAttribute("aria-expanded", box.classList.toggle("open"))},
+      h("strong", {}, `${groups[g]}: ${list.length}`), h("span", {class:"drops", "aria-hidden":"true"}, list.map(() => h("i", {}))));
+    box.append(head, h("div", {class:"fold"}, h("div", {}, h("ul", {}, list.map(x => h("li", {}, x.name + (x.about ? ": " + x.about : "")))))));
+    return box;
+  }));
+}
+function mix() {
+  const options = [["retinol", "Ретинол"], ...products.filter(p => p !== current).map(p => [p.id, p.short])];
+  if (!options.some(([id]) => id === partner)) partner = "retinol";
+  $("partners").replaceChildren(...options.map(([id, n]) => h("button", {class:"pill light", "aria-pressed": id === partner, onclick: () => { partner = id; mix(); }}, n)));
+  const f = DEMO.pair(current.id, partner), other = options.find(([id]) => id === partner)[1];
+  const shift = {ok:70, none:70, irritation:36, evidence:-6}[f.level];
+  const a = h("g", {class:"left"}, h("circle", {cx:105, cy:115, r:72, fill:TONE[current.id]})),
+        b = h("g", {class:"right"}, h("circle", {cx:315, cy:115, r:62, fill:TONE[partner] || "#c9a6ee"}));
+  $("stage").replaceChildren(h("svg", {viewBox:"0 0 420 262", role:"img", "aria-label":DEMO.verdictName[f.level]},
+    h("defs", {}, h("filter", {id:"goo"}, h("feGaussianBlur", {in:"SourceGraphic", stdDeviation:11, result:"b"}),
+      h("feColorMatrix", {in:"b", values:"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"}))),
+    h("g", {filter:"url(#goo)"}, a, b),
+    f.level === "irritation" ? h("circle", {cx:210, cy:115, r:100, fill:"none", stroke:"#c47d0e", "stroke-width":3, "stroke-dasharray":"6 9"}) : null,
+    h("text", {x:105, y:240, "text-anchor":"middle", fill:"#0e3a3d", "font-size":14}, current.short),
+    h("text", {x:315, y:240, "text-anchor":"middle", fill:"#0e3a3d", "font-size":14}, other)));
+  void $("stage").offsetWidth;
+  setTimeout(() => { a.style.transform = `translateX(${shift}px)`; b.style.transform = `translateX(${-shift}px)`; }, 60);
+  $("verdict").replaceChildren(h("div", {class:"answer"}, h("h3", {}, DEMO.verdictName[f.level]), h("p", {}, f.verdict),
+    h("ul", {}, [...f.points, ...f.how].map(x => h("li", {}, x))), h("small", {}, f.notes.join(" "))));
+}
+function waves() {
+  $("waves").replaceChildren(...[["am", "Утро"], ["pm", "Вечер"]].map(([k, t]) => h("div", {class:"wave"}, h("b", {}, t),
+    routine[k].map(([id, step]) => h("button", {style:"--tone:" + TONE[id], onclick: () => { pick(id); scrollTo({top:0, behavior:"smooth"}); }}, DEMO.byId(id).short, h("small", {}, step))))));
+}
+function pick(id) { current = DEMO.byId(id); head(); pools(); mix(); }
+$("toggle").addEventListener("click", () => { shown = !shown; compose(); });
+const say = t => $("reply").replaceChildren(t);
+$("asks").append(...[
+  ["Покажи состав", () => { shown = true; compose(); $("name").scrollIntoView({behavior:"smooth"}); say(`${current.short}: ${current.ingredients.length} ингредиентов, список открыт.`); }],
+  ["Можно с ретинолом?", () => { partner = "retinol"; mix(); $("mixing").scrollIntoView({behavior:"smooth"}); say(DEMO.pair(current.id, "retinol").verdict); }],
+  ["Покажи уход на день", () => { $("day").scrollIntoView({behavior:"smooth"}); say("Утро и вечер показаны потоком, нажмите на каплю, чтобы открыть средство."); }],
+].map(([t, run], i) => h("button", {class:"pill" + (i ? " light" : ""), onclick:run}, t)));
+pick(182); waves();
+</script>
+</body>
+</html>

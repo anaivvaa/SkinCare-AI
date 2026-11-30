@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт: редакция о коже</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --lacquer:#8a0f2e; --powder:#c9dbe7; --paper:#fdfdfb; --ink:#1a1114; --olive:#6f6424; }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.65 Literata, Georgia, serif; color:var(--ink); background:var(--paper); height:100vh; display:flex; flex-direction:column; overflow:hidden }
+  h1, h2, h3, .big { font-family:Playfair, Georgia, serif; font-weight:800; line-height:1.02; margin:0; overflow-wrap:anywhere }
+  h2 { font-size:clamp(38px, 6vw, 76px) } h3 { font-size:24px; margin-bottom:8px }
+  i, .it { font-family:Playfair, Georgia, serif; font-style:italic; font-weight:400 }
+  button { font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0 }
+  :focus-visible { outline:3px solid #d39b2a; outline-offset:3px }
+  nav { display:flex; gap:4px 22px; flex-wrap:wrap; align-items:center; padding:10px 24px }
+  nav .logo { font:italic 400 26px Playfair, serif; color:var(--lacquer); margin-right:auto }
+  nav button { padding:4px 0; border-bottom:3px solid transparent } nav button[aria-current=page] { border-color:var(--lacquer) } nav a { color:var(--lacquer) }
+  .viewport { flex:1; overflow:hidden } .reel { display:flex; height:100%; transition:transform .6s cubic-bezier(.7,0,.2,1) }
+  .spread { flex:0 0 100%; display:grid; grid-template-columns:1fr 1fr; overflow-y:auto; visibility:hidden; transition:visibility .6s }
+  .spread.on { visibility:visible }
+  .leaf { padding:clamp(22px, 4vw, 60px); min-width:0 }
+  .red { background:var(--lacquer); color:var(--paper) } .blue { background:var(--powder) }
+
+  .leaf h1 { font-size:clamp(44px, 6.4vw, 96px) } .leaf p { max-width:36em }
+  .swatch { position:relative; display:grid; place-items:center; overflow:hidden; min-height:300px }
+  .swatch > div:first-child { width:min(78%, 430px); aspect-ratio:1; border-radius:43% 57% 62% 38% / 48% 41% 59% 52%;
+      background:radial-gradient(circle at 32% 26%, #ffffffee 0 4%, transparent 22%), radial-gradient(circle at 60% 70%, #00000026, transparent 55%), var(--tone); box-shadow:0 40px 60px #3a152033; transition:background-color .5s, border-radius .8s; margin-bottom:60px }
+  .issues { position:absolute; bottom:14px; left:14px; right:14px; display:flex; gap:6px; flex-wrap:wrap }
+  .issues button { background:var(--paper); padding:3px 12px; font-size:13px; border-radius:2px } .issues button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
+  .go { margin-top:24px; border:2px solid currentColor !important; padding:10px 22px !important; border-radius:40px }
+
+  ol.inci { columns:2 190px; column-gap:34px; padding:0; margin:22px 0 0; list-style-position:inside; font-size:15px }
+  ol.inci li { break-inside:avoid; margin-bottom:5px; transition:opacity .3s } ol.inci li span { background:linear-gradient(transparent 62%, var(--mark, transparent) 0) }
+  ol.inci.dim li:not(.hit) { opacity:.25 }
+  details { margin-top:6px } summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:10px; font-family:Playfair; font-style:italic; font-size:24px; padding:4px 0 }
+  summary::-webkit-details-marker { display:none } summary::after { content:"+" } details[open] summary::after { content:"−" }
+  details > div { animation:in .35s both } @keyframes in { from { opacity:0; transform:translateY(-8px) } }
+
+  .partners { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 } .partners button { border:1.5px solid var(--ink); border-radius:30px; padding:4px 15px; font-size:14px }
+  .partners button[aria-pressed=true] { background:var(--ink); color:var(--powder) }
+  blockquote { margin:0; font:italic 400 clamp(30px, 4.2vw, 56px)/1.15 Playfair, serif; animation:in .45s both }
+  .pair { margin-top:28px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:14px }
+  .pair b { border-radius:50%; width:112px; height:112px; display:grid; place-items:center; text-align:center; padding:8px; background:var(--paper); color:var(--ink); font-weight:400 }
+  .pair.irritation b + b { margin-left:-30px; mix-blend-mode:multiply; background:#f3d79a } .pair.ok b + b { margin-left:-44px; background:#dcebd9; mix-blend-mode:multiply } .pair.evidence b + b { margin-left:34px; background:#efc0c0 }
+
+  .ritual { counter-reset:r; list-style:none; padding:0; margin:24px 0 0 }
+  .ritual li { counter-increment:r; display:grid; grid-template-columns:78px 1fr; align-items:center; margin-bottom:10px }
+  .ritual li::before { content:counter(r); font:italic 400 72px/1 Playfair, serif; opacity:.65 }
+  .ritual button { text-align:left } .ritual button strong { display:block; font:800 22px/1.2 Playfair, serif }
+  .asks button { display:block; text-align:left; font:italic 400 28px/1.3 Playfair, serif; margin-bottom:12px; border-bottom:1.5px solid } .answer { animation:in .45s both; max-width:34em }
+  .answer h3 { font:italic 400 26px/1.3 Playfair, serif }
+  @media (max-width:760px) { .spread { grid-template-columns:1fr; align-content:start } .swatch { min-height:340px } .swatch > div:first-child { width:62% } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Содержание"><span class="logo">О коже</span></nav>
+<div class="viewport"><div class="reel" id="reel"></div></div>
+<script src="demo.js"></script>
+<script>
+"use strict";
+const {h, products, groups, routine} = DEMO, $ = id => document.getElementById(id);
+const TONE = {167:"#b7ddd0", 150:"#d3dcf5", 20:"#e3b06c", 11:"#e8946f", 182:"#d6e5b5", 96:"#f6dc8a"};
+const MARK = {actives:"#b9c8f3", uv:"#f6d589", hydrating:"#b5e0ec", repair:"#dde0a0", soothing:"#c4e3c9", irritants:"#f2b9aa", formula:"#d8cdec"};
+const PAGES = ["Обложка", "Состав", "Сочетания", "Ритуал", "Вопрос редактору"];
+let current = DEMO.byId(182), partner = "retinol", page = 0;
+
+const spread = (a, b, aClass = "", bClass = "") => [h("div", {class:"leaf " + aClass}, a), h("div", {class:"leaf " + bClass}, b)];
+function cover() {
+  return spread([h("h1", {}, current.name), h("p", {class:"it", style:"font-size:26px"}, current.brand + ", " + current.label),
+      h("p", {}, current.summary.slice(0, 2).join(" ")), h("button", {class:"go", onclick: () => turn(1)}, "Читать разбор состава")],
+    [h("div", {style:"--tone:" + TONE[current.id]}), h("div", {class:"issues"}, products.map(p => h("button", {"aria-pressed": p === current, onclick: () => pick(p.id)}, p.short)))], "red", "swatch");
+}
+function composition() {
+  const by = {}; current.ingredients.forEach(x => { if (x.group !== "base") (by[x.group] ||= []).push(x); });
+  const list = h("ol", {class:"inci"}, current.ingredients.map(x => h("li", {"data-g":x.group}, h("span", {style: MARK[x.group] ? "--mark:" + MARK[x.group] : ""}, x.name))));
+  const show = g => { list.classList.toggle("dim", !!g); [...list.children].forEach(li => li.classList.toggle("hit", li.dataset.g === g)); };
+  return spread([h("h2", {}, "Что внутри"), Object.entries(by).map(([g, items], i) => h("details", {open: i === 0},
+      h("summary", {onclick: e => show(e.currentTarget.parentNode.open ? null : g)}, h("span", {style:`background:linear-gradient(transparent 60%, ${MARK[g]} 0)`}, groups[g])),
+      h("div", {}, items.map(x => h("p", {}, h("strong", {}, x.name), x.about ? ": " + x.about : "")))))],
+    [h("h3", {}, `Полный состав, ${current.ingredients.length} позиций`), h("p", {}, "Порядок такой же, как на упаковке. Цветом отмечена роль компонента."), list], "blue");
+}
+function pairing() {
+  const options = [["retinol", "Ретинол"], ...products.filter(p => p !== current).map(p => [p.id, p.short])];
+  if (!options.some(([id]) => id === partner)) partner = "retinol";
+  const f = DEMO.pair(current.id, partner), other = options.find(([id]) => id === partner)[1];
+  return spread([h("h2", {}, "С чем сочетать"), h("div", {class:"partners"}, options.map(([id, n]) => h("button", {"aria-pressed": id === partner, onclick: () => { partner = id; render(2); }}, n))),
+      h("div", {class:"pair " + f.level}, h("b", {}, current.short), h("b", {}, other))],
+    [h("blockquote", {}, f.verdict), f.points.map(x => h("p", {}, x)), h("h3", {style:"margin-top:22px"}, "Как использовать"), f.how.map(x => h("p", {}, x)), f.notes.map(x => h("p", {class:"it"}, x))], "blue");
+}
+function ritual() {
+  const side = (key, title) => [h("h2", {}, title), h("ol", {class:"ritual"}, routine[key].map(([id, step]) => h("li", {},
+    h("button", {onclick: () => { pick(id); turn(1); }}, h("strong", {}, DEMO.byId(id).short), step))))];
+  return spread(side("am", "Утро"), side("pm", "Вечер"), "", "red");
+}
+function interview() {
+  const out = h("div", {"aria-live":"polite"});
+  const ask = (q, ...a) => h("button", {onclick: () => out.replaceChildren(h("div", {class:"answer"}, h("h3", {}, q), a.flat().map(f => f())))}, q);
+  return spread([h("h2", {}, "Спросите редактора"), h("div", {class:"asks", style:"margin-top:26px"},
+      ask("Какие здесь активы?", () => h("p", {}, `${current.short}: ${current.key.join(", ")}.`)),
+      ask("А с ретинолом можно?", () => h("p", {}, `${current.short}: ${DEMO.pair(current.id, "retinol").verdict} ${DEMO.pair(current.id, "retinol").how.join(" ")}`)),
+      ask("Как этим пользоваться?", () => h("p", {}, current.usage)))], [out], "", "blue");
+}
+const BUILD = [cover, composition, pairing, ritual, interview];
+function render(only) {
+  [...$("reel").children].forEach((s, i) => { if (only == null || only === i) s.replaceChildren(...BUILD[i]()); });
+}
+function turn(n) {
+  page = Math.max(0, Math.min(PAGES.length - 1, n));
+  $("reel").style.transform = `translateX(-${page * 100}%)`;
+  [...$("reel").children].forEach((s, i) => s.classList.toggle("on", i === page));
+  [...document.querySelectorAll("nav button")].forEach((b, i) => i === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  $("reel").children[page].scrollTop = 0;
+}
+function pick(id) { current = DEMO.byId(id); render(); }
+$("reel").append(...PAGES.map(() => h("section", {class:"spread"})));
+$("nav").append(...PAGES.map((t, i) => h("button", {onclick: () => turn(i)}, t)), h("a", {href:"index.html"}, "Все концепты"));
+addEventListener("keydown", e => { if (e.key === "ArrowRight") turn(page + 1); if (e.key === "ArrowLeft") turn(page - 1); });
+render(); turn(0);
+document.querySelector(".viewport").addEventListener("scroll", e => { e.target.scrollLeft = 0; });
+</script>
+</body>
+</html>

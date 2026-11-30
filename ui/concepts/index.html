@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkinCare AI — четыре концепта интерфейса</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.55 "Golos Text", system-ui, sans-serif; color:#161a1d; background:#fff }
+  header { padding:28px 22px 20px; max-width:1100px; margin:0 auto } h1 { font:600 32px/1.2 "Golos Text", sans-serif; margin:0 0 6px } header p { margin:0; max-width:46em }
+  main { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); max-width:1100px; margin:0 auto; gap:12px; padding:0 22px 40px }
+  a { display:flex; flex-direction:column; justify-content:flex-end; min-height:320px; padding:24px; text-decoration:none; color:inherit; overflow:hidden; position:relative; transition:transform .25s }
+  a:hover { transform:translateY(-4px) } a:focus-visible { outline:3px solid #161a1d; outline-offset:3px }
+  a h2 { margin:0 0 4px; font-size:28px; font-weight:400; line-height:1.15 } a p { margin:0; font-size:14px; position:relative; max-width:30em }
+  a svg { position:absolute; right:18px; top:14px; width:190px; height:180px }
+  .lab { background:#e8f1f1 linear-gradient(#0f2a3012 1px, transparent 1px) 0 0/20px 20px; color:#0f2a30; border-radius:6px } .lab h2 { font-family:"Sofia Condensed"; font-weight:700; font-size:34px }
+  .vanity { background:#4a2f22; color:#fbfaf7; border-radius:120px 18px 18px 18px } .vanity h2 { font-family:Prata }
+  .magazine { background:#8a0f2e; color:#fdfdfb } .magazine h2 { font:400 italic 36px Playfair }
+  .textures { background:radial-gradient(70% 70% at 20% 20%, #bfe6df, transparent), radial-gradient(70% 70% at 90% 40%, #d0c3f2, transparent), #f6c7b2; color:#0e3a3d; border-radius:60px 90px 50px 100px } .textures h2 { font-family:Unbounded; font-size:25px }
+  @media (max-width:700px) { main { grid-template-columns:1fr } a svg { width:140px } }
+  @media (prefers-reduced-motion:reduce) { a { transition:none } }
+</style>
+</head>
+<body>
+<header><h1>Четыре концепта интерфейса</h1>
+  <p>Каждый открывается как отдельная страница и работает на снимке составов из вашей базы, без сервера. Основной интерфейс не меняется, пока вы не выберете вариант.</p></header>
+<main>
+  <a class="lab" href="lab.html">
+    <svg viewBox="0 0 190 180" aria-hidden="true" fill="none" stroke="#2151c5" stroke-width="4"><path d="M30 20h36M36 20v110a12 12 0 0 0 24 0V20"/><path d="M36 85h24M36 106h24M36 127h24" stroke="#17795a"/><path d="M130 40l30 17v35l-30 17-30-17V57zM130 109v34M160 57l26-14"/><circle cx="130" cy="150" r="8" fill="#bd3f17" stroke="none"/></svg>
+    <h2>Лаборатория формул</h2><p>Состав слоями в мерном цилиндре, сочетаемость как связь молекул, этикетка образца и схема ухода.</p></a>
+  <a class="vanity" href="vanity.html">
+    <svg viewBox="0 0 190 180" aria-hidden="true"><path d="M38 20h18v22H38z" fill="#fbfaf7"/><rect x="24" y="42" width="46" height="90" rx="14" fill="#b9c6e8"/><rect x="92" y="86" width="70" height="46" rx="14" fill="#c7d9a4"/><rect x="95" y="68" width="64" height="20" rx="6" fill="#a5844a"/><rect x="8" y="136" width="174" height="12" rx="6" fill="#a5844a"/></svg>
+    <h2>Туалетный столик</h2><p>Флаконы перетаскиваются на утренний и вечерний подносы, конфликты видны сразу, состав на бирке.</p></a>
+  <a class="magazine" href="magazine.html">
+    <svg viewBox="0 0 190 180" aria-hidden="true"><path d="M60 24C96 8 160 30 164 78s-30 82-76 78-62-40-54-76 6-46 26-56z" fill="#c9dbe7"/><ellipse cx="76" cy="58" rx="17" ry="9" fill="#fff" transform="rotate(-35 76 58)"/></svg>
+    <h2>Редакция о коже</h2><p>Развороты журнала: обложка средства, разбор состава, вердикт крупной цитатой и ритуал утро и вечер.</p></a>
+  <a class="textures" href="textures.html">
+    <svg viewBox="0 0 190 180" aria-hidden="true"><path d="M30 120C12 82 56 46 98 56s76-8 66 34-34 28-26 50-74 34-108-20z" fill="#fff" opacity=".75"/><circle cx="52" cy="40" r="16" fill="#fff"/><circle cx="150" cy="146" r="11" fill="#fff"/></svg>
+    <h2>Фактуры</h2><p>Мазки кремов и капли сывороток, ингредиенты собираются в капли по группам, два средства смешиваются.</p></a>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+ "_": "Диалоги с формулировками, которых нет в правилах. plan — эталонный план для теста без модели; без plan вопрос обходится без разбора моделью. py -m evals.run --semantic прогоняет их на настоящей модели.",
+ "dialogs": [
+  {"id": "M01", "turns": [
+   {"q": "покажи состав Demo Perfumed Glow Serum", "expect": {"blocks": ["composition"], "calls": 0}},
+   {"q": "а лицо от неё гореть не начнёт? оно у меня капризное",
+    "plan": {"goal": "не вызовет ли раздражение", "skin": ["sensitive"], "operations": [
+      {"op": "analyze_composition", "products": ["P1"], "sections": ["irritants"]},
+      {"op": "check_suitability", "products": ["P1"]}]},
+    "expect": {"ops": ["analyze_composition", "check_suitability"], "text": ["Parfum"], "blocks": ["verdict"], "skin": ["sensitive"], "product": "Perfumed Glow Serum", "calls": 2}}]},
+  {"id": "M02", "turns": [
+   {"q": "что внутри Demo Daily Fluid SPF 30 такого, от чего щиплет, и годится ли он легко краснеющему лицу?",
+    "plan": {"goal": "раздражители и пригодность", "skin": ["sensitive"], "operations": [
+      {"op": "analyze_composition", "products": ["Demo Daily Fluid SPF 30"], "sections": ["irritants"]},
+      {"op": "check_suitability", "products": ["Demo Daily Fluid SPF 30"]}]},
+    "expect": {"ops": ["analyze_composition", "check_suitability"], "text": ["Alcohol Denat.", "Parfum"], "blocks": ["verdict"], "product": "Daily Fluid SPF 30", "calls": 2}}]},
+  {"id": "M03", "turns": [
+   {"q": "к обеду весь лоснюсь, чем бы увлажниться так, чтобы ничем не пахло?",
+    "plan": {"goal": "увлажняющее средство без отдушек", "skin": ["oily"], "avoid": ["fragrance"], "operations": [
+      {"op": "search_products", "products": [], "category": "moisturizer"}]},
+    "expect": {"ops": ["search_products"], "cards": ["Silky Gel Cream"], "not": ["Coconut Rich Cream", "Lavender Night Cream"], "skin": ["oily"], "calls": 1}},
+   {"q": "а у каких-нибудь ещё фирм такое водится?",
+    "plan": {"goal": "другие бренды", "continues": true, "operations": [
+      {"op": "search_products", "products": [], "paging": "other_brands"}]},
+    "expect": {"ops": ["search_products"], "no_cards": true, "any": ["других брендов"], "calls": 1}}]},
+  {"id": "M04", "turns": [
+   {"q": "хочу какую-нибудь сывороточку, покажи что есть",
+    "plan": {"goal": "подобрать сыворотку", "operations": [{"op": "search_products", "products": [], "category": "serum"}]},
+    "expect": {"ops": ["search_products"], "calls": 1}},
+   {"q": "а чем эта вторая вообще берёт?",
+    "plan": {"goal": "действующие вещества второй", "operations": [{"op": "analyze_composition", "products": ["P2"], "sections": ["actives"]}]},
+    "expect": {"ops": ["analyze_composition"], "about": 2, "blocks": ["title"]}}]},
+  {"id": "M05", "turns": [
+   {"q": "Demo Niacinamide Clear Serum закончилась — чем её подменить, и уживётся ли замена с ретинолом?",
+    "plan": {"goal": "аналог и сочетаемость", "operations": [
+      {"op": "find_alternatives", "products": ["Demo Niacinamide Clear Serum"]},
+      {"op": "check_compatibility", "products": ["R1"], "ingredients": ["ретинол"]}]},
+    "expect": {"ops": ["find_alternatives", "check_compatibility"], "blocks": ["verdict"], "has_cards": true, "calls": 2}}]},
+  {"id": "M06", "turns": [
+   {"q": "Demo Calm Toner против Demo Glycolic Toner: от какого сухой коже будет меньше вреда?",
+    "plan": {"goal": "выбрать тоник", "skin": ["dry"], "operations": [
+      {"op": "compare_products", "products": ["Demo Calm Toner", "Demo Glycolic Toner"]}]},
+    "expect": {"ops": ["compare_products"], "blocks": ["table"], "skin": ["dry"], "calls": 2}}]},
+  {"id": "M07", "turns": [
+   {"q": "ну и как тебе, нормальная вещь?",
+    "plan": {"goal": "оценить средство", "operations": [], "clarify": "О каком средстве речь? Напишите название."},
+    "expect": {"clarify": true, "no_cards": true, "calls": 1}},
+   {"q": "Demo Clay Mask",
+    "plan": {"goal": "оценить маску", "operations": [{"op": "analyze_composition", "products": ["Demo Clay Mask"], "sections": ["overview"]}]},
+    "expect": {"ops": ["analyze_composition"], "product": "Clay Mask", "any": ["Разбор формулы"], "calls": 2}}]},
+  {"id": "M08", "turns": [
+   {"q": "стоит ли мне вообще связываться с Demo Coconut Rich Cream?",
+    "plan": {"goal": "подойдёт ли крем", "operations": [{"op": "check_suitability", "products": ["Demo Coconut Rich Cream"]}]},
+    "expect": {"clarify": true, "any": ["тип кожи"], "calls": 1}},
+   {"q": "жирная",
+    "expect": {"blocks": ["verdict"], "skin": ["oily"], "product": "Coconut Rich Cream", "calls": 1}}]},
+  {"id": "M09", "turns": [
+   {"q": "что скажешь про начинку Demo Snail Essence?",
+    "plan": {"goal": "разбор состава", "operations": [{"op": "analyze_composition", "products": ["Demo Snail Essence"], "sections": ["overview"]}]},
+    "expect": {"ops": ["analyze_composition"], "any": ["в базе нет"], "calls": 1}}]},
+  {"id": "M10", "turns": [
+   {"q": "соберите мне ритуал на каждый день под блестящую кожу и растолкуйте, на кой в нём ниацинамид",
+    "plan": {"goal": "уход и роль ниацинамида", "skin": ["oily"], "operations": [
+      {"op": "build_routine", "products": []},
+      {"op": "explain_ingredient", "products": [], "ingredients": ["ниацинамид"]}]},
+    "expect": {"ops": ["build_routine", "explain_ingredient"], "blocks": ["routine", "title"], "skin": ["oily"], "calls": 2}},
+   {"q": "вечерняя баночка с кремом мне не зашла, подсуньте другую",
+    "plan": {"goal": "заменить вечерний крем", "continues": true, "operations": [
+      {"op": "change_routine", "products": [], "category": "moisturizer", "time": "evening"}]},
+    "expect": {"ops": ["change_routine"], "any": ["Заменил", "Другого подходящего"], "calls": 1}}]},
+  {"id": "M11", "turns": [
+   {"q": "за счёт чего Demo Hyaluron Drops удерживают воду?",
+    "plan": {"goal": "что увлажняет", "operations": [{"op": "analyze_composition", "products": ["Demo Hyaluron Drops"], "sections": ["hydrating"]}]},
+    "expect": {"ops": ["analyze_composition"], "text": ["Увлажняющие", "Sodium Hyaluronate"], "calls": 2}},
+   {"q": "а спиртягой оно не разбавлено?",
+    "plan": {"goal": "есть ли спирт", "operations": [{"op": "analyze_composition", "products": ["P1"], "ingredients": ["спирт"]}]},
+    "expect": {"ops": ["analyze_composition"], "any": ["не найдено"], "product": "Hyaluron Drops", "calls": 1}}]},
+  {"id": "M12", "turns": [
+   {"q": "парфюм в баночках мне противопоказан, держи это в голове",
+    "plan": {"goal": "запомнить ограничение", "avoid": ["fragrance"], "operations": [{"op": "profile", "products": [], "action": "save"}]},
+    "expect": {"ops": ["profile"], "any": ["Учту"], "calls": 1}},
+   {"q": "присоветуй сывороток на каждый день",
+    "plan": {"goal": "подобрать сыворотку", "operations": [{"op": "search_products", "products": [], "category": "serum"}]},
+    "expect": {"ops": ["search_products"], "has_cards": true, "not": ["Perfumed Glow Serum"], "calls": 1}}]},
+  {"id": "M13", "turns": [
+   {"q": "отыщи Demo Vitamin C Day Serum, выясни, что в ней рабочее, и дружит ли она с ретинолом",
+    "plan": {"goal": "карточка, активы, сочетаемость", "operations": [
+      {"op": "get_product", "products": ["Demo Vitamin C Day Serum"]},
+      {"op": "analyze_composition", "products": ["Demo Vitamin C Day Serum"], "sections": ["actives"]},
+      {"op": "check_compatibility", "products": ["Demo Vitamin C Day Serum"], "ingredients": ["ретинол"]}]},
+    "expect": {"ops": ["get_product", "analyze_composition", "check_compatibility"], "cards": ["Vitamin C Day Serum"], "blocks": ["list", "verdict"], "text": ["Ascorbic Acid"], "calls": 2}}]},
+  {"id": "M14", "turns": [
+   {"q": "посоветуй киношку на вечерок",
+    "plan": {"goal": "не по теме", "operations": [{"op": "off_topic", "products": []}]},
+    "expect": {"ops": ["off_topic"], "no_cards": true, "any": ["только по уходу за кожей лица"], "calls": 1}}]}
+ ]
+}

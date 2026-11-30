@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт: лаборатория формул</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --glass:#e8f1f1; --ink:#0f2a30; --muted:#4f6a70; --cobalt:#2151c5; --amber:#a8600c; --green:#17795a; --signal:#bd3f17; --paper:#fbfdfd; }
+  .g-actives { --c:#2151c5 } .g-uv { --c:#a8600c } .g-hydrating { --c:#0e86a8 } .g-repair { --c:#6f7f16 }
+  .g-soothing { --c:#17795a } .g-irritants { --c:#bd3f17 } .g-formula { --c:#6b5aa6 } .g-base { --c:#7f979c }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 "Golos Text", system-ui, sans-serif; color:var(--ink); background:var(--glass)
+         linear-gradient(rgba(15,42,48,.055) 1px, transparent 1px) 0 0/22px 22px; }
+  h1, h2, h3 { font-family:"Sofia Condensed", sans-serif; line-height:1.15; margin:0 }
+  h1 { font-size:34px } h2 { font-size:21px; margin-bottom:10px }
+  button { font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0 }
+  :focus-visible { outline:3px solid var(--cobalt); outline-offset:2px }
+  .page { max-width:1240px; margin:0 auto; padding:18px }
+  header { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline }
+  header a { color:var(--cobalt) }
+
+  .rack { display:flex; gap:6px; overflow-x:auto; padding:18px 14px 0; border-bottom:10px solid #b9cdd0; margin:6px 0 20px }
+  .tube { flex:1 0 118px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; font-size:13px; padding-bottom:6px;
+          transition:transform .35s cubic-bezier(.2,.8,.2,1) }
+  .tube i { width:34px; height:92px; border:2px solid #7f9fa5; border-top-width:4px; border-radius:3px 3px 18px 18px; position:relative; overflow:hidden; background:#ffffffaa }
+  .tube i::after { content:""; position:absolute; inset:auto 0 0; height:var(--fill); background:var(--liquid); opacity:.85; transition:height .5s }
+  .tube[aria-pressed=true] { transform:translateY(-12px); font-weight:600 }
+  .tube[aria-pressed=true] i::after { height:78% }
+
+  .bench { display:grid; grid-template-columns:250px minmax(0,1fr) minmax(0,360px); gap:20px; align-items:start }
+  .cyl { position:relative; border:3px solid #7f9fa5; border-top:0; border-radius:0 0 34px 34px; background:#ffffffb0; padding:6px 6px 22px }
+  .layer { display:grid; grid-template-columns:24px 1fr; align-items:center; width:100%; min-height:21px; margin-top:2px; border-radius:3px; text-align:left;
+           font-size:12px; background:color-mix(in srgb, var(--c) 17%, white); border-left:6px solid var(--c); transition:transform .2s, opacity .25s; animation:pour .4s both; animation-delay:calc(var(--i) * 22ms) }
+  @keyframes pour { from { opacity:0; transform:translateY(-14px) } }
+  .layer b { font-weight:400; color:var(--muted); text-align:center }
+  .layer span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; padding-right:6px }
+  .layer:hover, .layer.on { transform:translateX(8px) }
+  .cyl.filtered .layer:not(.match) { opacity:.22 }
+  .legend { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px }
+  .legend button { font-size:12px; padding:2px 9px; border:1.5px solid var(--c); border-radius:20px; background:white }
+  .legend button[aria-pressed=true] { background:var(--c); color:white }
+  .hint { font-size:12px; color:var(--muted); margin:8px 0 0 }
+
+  .label { background:var(--paper); border:1px solid #bcd0d3; border-radius:4px; padding:18px 20px; box-shadow:6px 6px 0 #0f2a3014; position:relative }
+  .label::before { content:""; position:absolute; left:10px; right:10px; top:-5px; height:9px; background:radial-gradient(circle,var(--glass) 4px,transparent 5px) 0 0/18px 9px }
+  .brand { color:var(--muted) } .name { font-size:30px; margin:0 0 8px }
+  .drop { border-top:1px dashed #9db8bd; padding:8px 0 4px; margin-top:12px }
+  .probe { min-height:58px; background:color-mix(in srgb, var(--c, #7f979c) 12%, white); border-radius:6px; padding:8px 12px; transition:background-color .3s }
+  details { border-top:1px solid #d5e3e5; padding:7px 0 } summary { cursor:pointer; display:flex; gap:10px; align-items:center }
+  summary::before { content:""; width:12px; height:12px; border-radius:50% 50% 50% 50% / 62% 62% 40% 40%; background:var(--c, var(--ink)) }
+  summary em { margin-left:auto; font-style:normal; color:var(--muted) }
+  details ul { margin:6px 0 2px; padding-left:22px } details p { margin:6px 0 }
+  details[open] > :not(summary) { animation:open .3s both } @keyframes open { from { opacity:0; transform:translateY(-6px) } }
+
+  .partners { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  .partners button { padding:3px 11px; border:1px solid #7f9fa5; border-radius:6px; background:white; font-size:13px }
+  .partners button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+  .reaction { background:var(--paper); border:1px solid #bcd0d3; border-radius:12px; padding:14px }
+  svg.bond { width:100%; height:auto; display:block }
+  .bond .link { stroke-width:5; stroke-linecap:round; stroke-dasharray:90; animation:draw .7s both }
+  .bond .irritation .link { stroke-dasharray:9 11; animation:flow 1.4s linear 3 }
+  @keyframes draw { from { stroke-dashoffset:90 } } @keyframes flow { to { stroke-dashoffset:-40 } }
+  .verdict { font-weight:600; font-size:17px; margin:6px 0 }
+  .reaction ul { padding-left:18px; margin:6px 0 } .reaction small { color:var(--muted); display:block }
+
+  .scheme { margin-top:26px }
+  .flow { display:flex; align-items:stretch; overflow-x:auto; padding:6px 0 }
+  .flow > strong { flex:0 0 70px; align-self:center; font-family:"Sofia Condensed"; font-size:20px }
+  .node { flex:1 0 150px; text-align:left; background:var(--paper); border:2px solid #7f9fa5; border-radius:10px 10px 22px 22px; padding:8px 12px }
+  .node:hover { border-color:var(--cobalt) } .node small { display:block; color:var(--muted) }
+  .pipe { flex:0 0 28px; align-self:center; height:6px; background:#7f9fa5 }
+
+  .protocol { margin-top:24px; border-top:3px solid var(--ink); padding-top:12px }
+  .asks { display:flex; gap:8px; flex-wrap:wrap } .asks button { background:var(--cobalt); color:white; border-radius:6px; padding:8px 14px }
+  #log p { margin:8px 0 0; animation:open .35s both } #log b { color:var(--cobalt) }
+  @media (max-width:980px) { .bench { grid-template-columns:1fr } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>Лаборатория формул</h1><a href="index.html">Все концепты</a></header>
+  <div class="rack" id="rack" aria-label="Образцы"></div>
+  <main class="bench">
+    <section><h2>Мерный цилиндр</h2><div class="cyl" id="cyl"></div><div class="legend" id="legend"></div>
+      <p class="hint">Слои идут в порядке состава. Их высота одинакова: доли по списку неизвестны.</p></section>
+    <section class="label" id="label" aria-live="polite"></section>
+    <section><h2>Реакция</h2><div class="partners" id="partners"></div><div class="reaction" id="reaction" aria-live="polite"></div></section>
+  </main>
+  <section class="scheme" id="scheme"><h2>Схема ухода</h2></section>
+  <section class="protocol"><h2>Протокол вопросов</h2><div class="asks" id="asks"></div><div id="log" aria-live="polite"></div></section>
+</div>
+<script src="demo.js"></script>
+<script>
+"use strict";
+const {h, products, groups, routine} = DEMO, $ = id => document.getElementById(id);
+const LIQUID = {167:"#6fc3b0", 150:"#4f86e0", 20:"#d08a2a", 11:"#e0763a", 182:"#9fca6a", 96:"#e9c64a"};
+let current = DEMO.byId(182), partner = "retinol", filter = null;
+const full = p => p.brand + " " + p.name;
+
+function rack() {
+  $("rack").replaceChildren(...products.map(p => h("button", {class:"tube", "aria-pressed": p === current, onclick: () => pick(p.id)},
+    h("i", {style:`--liquid:${LIQUID[p.id]};--fill:52%`}), p.short)));
+}
+function probe(item) {
+  const box = $("probe"); box.className = "probe g-" + item.group;
+  box.replaceChildren(h("strong", {}, item.n + ". " + item.name), h("div", {}, groups[item.group] + (item.about ? ": " + item.about : "")));
+}
+function cylinder() {
+  $("cyl").className = "cyl";
+  $("cyl").replaceChildren(...current.ingredients.map(x => h("button", {class:`layer g-${x.group}`, style:`--i:${x.n}`, "data-g":x.group,
+    onmouseenter: () => probe(x), onclick: e => { document.querySelectorAll(".layer.on").forEach(n => n.classList.remove("on")); e.currentTarget.classList.add("on"); probe(x); }},
+    h("b", {}, x.n), h("span", {}, x.name))));
+  const used = [...new Set(current.ingredients.map(x => x.group))];
+  filter = null;
+  $("legend").replaceChildren(...used.map(g => h("button", {class:"g-" + g, "aria-pressed":false, onclick: e => {
+    filter = filter === g ? null : g;
+    [...$("legend").children].forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget && !!filter));
+    $("cyl").classList.toggle("filtered", !!filter);
+    document.querySelectorAll(".layer").forEach(n => n.classList.toggle("match", n.dataset.g === filter));
+  }}, groups[g])));
+}
+function label() {
+  const by = {}; current.ingredients.forEach(x => (by[x.group] ||= []).push(x));
+  $("label").replaceChildren(h("div", {class:"brand"}, current.brand + ", " + current.label), h("h2", {class:"name"}, current.name),
+    h("div", {id:"probe", class:"probe"}, "Наведите на слой цилиндра, чтобы узнать, зачем он в формуле."),
+    h("div", {class:"drop"}, Object.entries(by).filter(([g]) => g !== "base").map(([g, list], i) => h("details", {class:"g-" + g, open: i === 0},
+      h("summary", {}, groups[g], h("em", {}, list.length)), h("ul", {}, list.map(x => h("li", {}, x.name)))))),
+    h("details", {id:"inci"}, h("summary", {}, "Полный состав", h("em", {}, current.ingredients.length)), h("p", {}, current.ingredients.map(x => x.name).join(", "))),
+    h("details", {}, h("summary", {}, "Заключение по формуле"), h("ul", {}, current.summary.map(x => h("li", {}, x)))),
+    h("p", {class:"hint"}, current.usage));
+}
+const hex = (x, color, text) => h("g", {},
+  h("polygon", {points:[[0,-38],[33,-19],[33,19],[0,38],[-33,19],[-33,-19]].map(([a,b]) => `${x+a},${70+b}`).join(" "), fill:"white", stroke:color, "stroke-width":4}),
+  h("circle", {cx:x, cy:32, r:6, fill:color}), h("circle", {cx:x, cy:108, r:6, fill:color}),
+  h("text", {x, y:134, "text-anchor":"middle", "font-size":13, fill:"#0f2a30"}, text));
+function reaction() {
+  const options = [["retinol", "Ретинол"], ...products.filter(p => p !== current).map(p => [p.id, p.short])];
+  if (!options.some(([id]) => id === partner)) partner = "retinol";
+  $("partners").replaceChildren(...options.map(([id, name]) => h("button", {"aria-pressed": id === partner, onclick: () => { partner = id; reaction(); }}, name)));
+  const found = DEMO.pair(current.id, partner), level = found.level;
+  const color = {ok:"#17795a", irritation:"#a8600c", evidence:"#bd3f17", none:"#17795a"}[level];
+  const line = (x1, x2, y) => h("line", {class:"link", x1, x2, y1:y, y2:y, stroke:color});
+  const bond = level === "evidence" ? [line(105, 135, 62), line(185, 215, 78), h("text", {x:160, y:82, "text-anchor":"middle", "font-size":34, fill:color}, "×")]
+    : level === "irritation" ? [line(105, 215, 70)] : [line(105, 215, 62), line(105, 215, 78)];
+  $("reaction").replaceChildren(
+    h("svg", {class:"bond", viewBox:"0 0 320 145", role:"img", "aria-label":DEMO.verdictName[level]}, h("g", {class:level}, bond),
+      hex(70, "#2151c5", current.short), hex(250, color, options.find(([id]) => id === partner)[1])),
+    h("div", {class:"verdict", style:"color:" + color}, DEMO.verdictName[level]), h("div", {}, found.verdict),
+    ...(found.points.length ? [h("ul", {}, found.points.map(x => h("li", {}, x)))] : []),
+    h("details", {open:true}, h("summary", {}, "Как использовать"), h("ul", {}, found.how.map(x => h("li", {}, x)))),
+    ...found.notes.map(x => h("small", {}, x)));
+}
+function scheme() {
+  for (const [key, title] of [["am", "Утро"], ["pm", "Вечер"]])
+    $("scheme").append(h("div", {class:"flow"}, h("strong", {}, title), routine[key].map(([id, step], i) => [i ? h("span", {class:"pipe"}) : null,
+      h("button", {class:"node", onclick: () => { pick(id); scrollTo({top:0, behavior:"smooth"}); }}, h("small", {}, step), DEMO.byId(id).short)])));
+}
+function pick(id) { current = DEMO.byId(id); rack(); cylinder(); label(); reaction(); }
+function say(q, a) { $("log").prepend(h("p", {}, h("b", {}, q + " "), a)); }
+const asks = [
+  ["Покажи состав", () => { $("inci").open = true; say("Покажи состав.", `${full(current)}: ${current.ingredients.length} ингредиентов, список открыт на этикетке.`); }],
+  ["Можно с ретинолом?", () => { partner = "retinol"; reaction(); say("Можно с ретинолом?", `${full(current)}: ${DEMO.pair(current.id, "retinol").verdict}`); }],
+  ["Покажи схему ухода", () => { $("scheme").scrollIntoView({behavior:"smooth"}); say("Покажи схему ухода.", "Утро и вечер собраны выше, нажмите на сосуд, чтобы открыть средство."); }]];
+$("asks").append(...asks.map(([text, run]) => h("button", {onclick:run}, text)));
+pick(182); scheme();
+</script>
+</body>
+</html>

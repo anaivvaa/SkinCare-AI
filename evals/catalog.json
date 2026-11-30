@@ -1,0 +1,270 @@
+{
+ "brand": "Demo",
+ "products": [
+  {
+   "name": "Niacinamide Clear Serum",
+   "category": "serum",
+   "price": 900,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Niacinamide",
+    "Zinc PCA",
+    "Glycerin",
+    "Panthenol"
+   ]
+  },
+  {
+   "name": "Perfumed Glow Serum",
+   "category": "serum",
+   "price": 700,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Niacinamide",
+    "Glycerin",
+    "Parfum",
+    "Linalool"
+   ]
+  },
+  {
+   "name": "Retinol Night Serum",
+   "category": "serum",
+   "price": 1500,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Squalane",
+    "Retinol",
+    "Tocopherol"
+   ]
+  },
+  {
+   "name": "Vitamin C Day Serum",
+   "category": "serum",
+   "price": 1800,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Ascorbic Acid",
+    "Ferulic Acid",
+    "Tocopherol",
+    "Propanediol"
+   ]
+  },
+  {
+   "name": "Hyaluron Drops",
+   "category": "serum",
+   "price": 600,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Sodium Hyaluronate",
+    "Glycerin",
+    "Panthenol"
+   ]
+  },
+  {
+   "name": "Salicylic Gel Cleanser",
+   "category": "cleanser",
+   "price": 500,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Sodium Laureth Sulfate",
+    "Salicylic Acid",
+    "Glycerin"
+   ]
+  },
+  {
+   "name": "Gentle Milk Cleanser",
+   "category": "cleanser",
+   "price": 650,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Glycerin",
+    "Caprylic/Capric Triglyceride",
+    "Panthenol",
+    "Allantoin"
+   ]
+  },
+  {
+   "name": "Glycolic Toner",
+   "category": "toner",
+   "price": 800,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Glycolic Acid",
+    "Alcohol Denat.",
+    "Glycerin"
+   ]
+  },
+  {
+   "name": "Calm Toner",
+   "category": "toner",
+   "price": 750,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Centella Asiatica Extract",
+    "Panthenol",
+    "Allantoin",
+    "Betaine"
+   ]
+  },
+  {
+   "name": "Ceramide Barrier Cream",
+   "category": "moisturizer",
+   "price": 1200,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Glycerin",
+    "Ceramide NP",
+    "Cholesterol",
+    "Squalane",
+    "Panthenol"
+   ]
+  },
+  {
+   "name": "Coconut Rich Cream",
+   "category": "moisturizer",
+   "price": 950,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Cocos Nucifera Oil",
+    "Butyrospermum Parkii Butter",
+    "Glycerin"
+   ]
+  },
+  {
+   "name": "Silky Gel Cream",
+   "category": "moisturizer",
+   "price": 850,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Dimethicone",
+    "Glycerin",
+    "Niacinamide",
+    "Sodium Hyaluronate"
+   ]
+  },
+  {
+   "name": "Lavender Night Cream",
+   "category": "moisturizer",
+   "price": 1100,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Butyrospermum Parkii Butter",
+    "Lavandula Angustifolia Oil",
+    "Linalool",
+    "Glycerin"
+   ]
+  },
+  {
+   "name": "Mineral Shield SPF 50",
+   "category": "sunscreen",
+   "price": 1300,
+   "spf": 50,
+   "ingredients": [
+    "Aqua",
+    "Zinc Oxide",
+    "Titanium Dioxide",
+    "Glycerin"
+   ]
+  },
+  {
+   "name": "Daily Fluid SPF 30",
+   "category": "sunscreen",
+   "price": 1000,
+   "spf": 30,
+   "ingredients": [
+    "Aqua",
+    "Avobenzone",
+    "Octocrylene",
+    "Alcohol Denat.",
+    "Parfum"
+   ]
+  },
+  {
+   "name": "Clay Mask",
+   "category": "mask",
+   "price": 700,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Kaolin",
+    "Salicylic Acid",
+    "Zinc PCA"
+   ]
+  },
+  {
+   "name": "Mystery Botanical Serum",
+   "category": "serum",
+   "price": null,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Mystery Extract",
+    "Unlisted Ferment"
+   ]
+  },
+  {
+   "name": "Azelaic Booster",
+   "category": "serum",
+   "price": 1400,
+   "spf": null,
+   "ingredients": [
+    "Aqua",
+    "Azelaic Acid",
+    "Glycerin"
+   ]
+  }
+ ],
+ "reference": {
+  "Glycerin": {
+   "functions": [
+    "HUMECTANT"
+   ],
+   "description": "Humectant polyol that binds water."
+  },
+  "Sodium Hyaluronate": {
+   "functions": [
+    "HUMECTANT",
+    "SKIN CONDITIONING"
+   ],
+   "description": "Salt of hyaluronic acid, holds water."
+  },
+  "Panthenol": {
+   "functions": [
+    "SKIN CONDITIONING",
+    "HUMECTANT"
+   ],
+   "description": "Provitamin B5."
+  },
+  "Niacinamide": {
+   "functions": [
+    "SMOOTHING",
+    "SKIN CONDITIONING"
+   ],
+   "description": "Form of vitamin B3."
+  },
+  "Tocopherol": {
+   "functions": [
+    "ANTIOXIDANT"
+   ],
+   "description": "Vitamin E antioxidant."
+  },
+  "Ferulic Acid": {
+   "functions": [
+    "ANTIOXIDANT"
+   ],
+   "description": "Plant antioxidant."
+  }
+ }
+}
